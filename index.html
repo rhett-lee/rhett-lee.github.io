@@ -29,6 +29,16 @@
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
+<script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const counter = new Counter({ workspace: 'rhett-lis-team-6029' });
+
+    // Increment the view count when the page loads
+    counter.up('github-io-page-views-counter');
+  });
+</script>
+
 <!-- ==================== Navigation ==================== -->
 <header id="nav">
   <div class="nav-inner">
