@@ -1,0 +1,28 @@
+# nim_duilib
+
+> nim_duilib 是一个基于 duilib 演进的现代跨平台 C++20 桌面 UI 框架：XML 驱动布局 + Skia 渲染，50+ 新增控件与容器，支持 Windows / Linux / macOS / FreeBSD，内置 CEF 与 WebView2 集成、动态主题与多语言。
+> nim_duilib is a cross-platform C++20 desktop UI framework evolved from duilib: XML-driven layouts with Skia rendering, 50+ added controls and containers, CEF/WebView2 integration, dynamic theming and i18n, on Windows / Linux / macOS / FreeBSD.
+
+## 官网 / Website
+
+- 中文首页：https://rhett-lee.github.io/
+- English：https://rhett-lee.github.io/en/
+
+## 核心资料 / Key resources
+
+- 源码仓库 / Source: https://github.com/rhett-lee/nim_duilib
+- 下载发布包 / Releases: https://github.com/rhett-lee/nim_duilib/releases
+- 文档索引 / Docs: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.md
+- 快速开始 / Quick start: https://github.com/rhett-lee/nim_duilib/blob/main/README.md#快速开始
+- 构建参考 / Build reference: https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.md
+- 控件文档 / Controls: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.md
+- 主题与多语言 / Theming & i18n: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md
+- CEF 集成 / CEF: https://github.com/rhett-lee/nim_duilib/blob/main/docs/CEF.md
+- 贡献指南 / Contributing: https://github.com/rhett-lee/nim_duilib/blob/main/CONTRIBUTING.md
+
+## 要点 / Highlights
+
+- C++20、CMake 构建，四平台共用同一构建入口 `python3 build/build.py`
+- Skia 无窗口渲染，DPI 感知，自绘标题栏与系统阴影
+- XML 布局与 50+ 控件/容器，支持动态主题、多语言、CEF/WebView2
+- MIT 许可，发布包提供 Windows 免编译体验包（7z，含 23 个示例）

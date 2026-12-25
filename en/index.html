@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<!-- 本文件由 tools/gen_en.py 生成；请修改根目录 index.html 后重新生成 -->
+<html lang="en" data-theme="dark" data-lang="en" data-default-lang="en" data-alt-href="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nim_duilib - Cross-platform C++ Desktop UI Framework</title>
+  <meta name="description" content="nim_duilib is a C++20 cross-platform desktop UI framework with XML-driven layouts and Skia rendering for Windows, Linux, macOS and FreeBSD.">
+  <meta name="keywords" content="nim_duilib, duilib, C++20, cross-platform, desktop UI framework, Skia, XML layout, CEF, WebView2, SDL3">
+  <link rel="canonical" href="https://rhett-lee.github.io/en/">
+  <link rel="alternate" hreflang="zh-CN" href="https://rhett-lee.github.io/">
+  <link rel="alternate" hreflang="en" href="https://rhett-lee.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://rhett-lee.github.io/">
+  <meta name="theme-color" content="#070b14">
+  <!-- Open Graph / 社交分享 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="nim_duilib">
+  <meta property="og:title" content="nim_duilib - Cross-platform C++ Desktop UI Framework">
+  <meta property="og:description" content="C++20 desktop UI framework with XML layouts and Skia rendering, 50+ added controls and containers, for Windows, Linux, macOS and FreeBSD.">
+  <meta property="og:url" content="https://rhett-lee.github.io/en/">
+  <meta property="og:image" content="https://rhett-lee.github.io/assets/og-cover.png">
+  <meta property="og:image:alt" content="nim_duilib controls and UI preview">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="nim_duilib - Cross-platform C++ Desktop UI Framework">
+  <meta name="twitter:description" content="C++20 desktop UI framework with XML layouts and Skia rendering for Windows, Linux, macOS and FreeBSD.">
+  <meta name="twitter:image" content="https://rhett-lee.github.io/assets/og-cover.png">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "nim_duilib",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, Linux, macOS, FreeBSD",
+      "programmingLanguage": "C++20",
+      "description": "Cross-platform C++20 desktop UI framework evolved from duilib: XML-driven layouts with Skia rendering for Windows, Linux, macOS and FreeBSD.",
+      "url": "https://rhett-lee.github.io/en/",
+      "codeRepository": "https://github.com/rhett-lee/nim_duilib",
+      "downloadUrl": "https://github.com/rhett-lee/nim_duilib/releases",
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
+  <link rel="stylesheet" href="../css/style.css">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('nim-theme');
+        if (t !== 'dark' && t !== 'light') {
+          t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) ? 'light' : 'dark';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('nim-lang');
+        if (l !== 'cn' && l !== 'en') {
+          // /en/ 页面用 data-default-lang 固定英文首屏，便于搜索引擎抓取
+          var d = document.documentElement.getAttribute('data-default-lang');
+          if (d === 'cn' || d === 'en') {
+            l = d;
+          } else {
+            l = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'cn' : 'en';
+          }
+        }
+        document.documentElement.setAttribute('data-lang', l);
+        document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const counter = new Counter({ workspace: 'rhett-lis-team-6029' });
+
+    // Increment the view count when the page loads
+    counter.up('github-io-page-views-counter');
+  });
+</script>
+
+<!-- ==================== Navigation ==================== -->
+<header id="nav">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo" aria-label="nim_duilib home">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect x="6" y="6" width="7" height="20" rx="2.4" fill="#fff"/><rect x="15" y="6" width="11" height="8.5" rx="2.4" fill="#fff"/><rect x="15" y="17.5" width="11" height="8.5" rx="2.4" fill="#fff" fill-opacity=".72"/></svg>
+      </span>
+      <span class="logo-text">nim_duilib</span>
+    </a>
+
+    <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+      <a href="#features"><span class="i18n-cn">特性</span><span class="i18n-en">Features</span></a>
+      <a href="#gallery"><span class="i18n-cn">界面</span><span class="i18n-en">Gallery</span></a>
+      <a href="#platforms"><span class="i18n-cn">平台</span><span class="i18n-en">Platforms</span></a>
+      <a href="#quickstart"><span class="i18n-cn">快速开始</span><span class="i18n-en">Quick Start</span></a>
+      <a href="#ai"><span class="i18n-cn">AI 辅助</span><span class="i18n-en">AI</span></a>
+      <a href="#docs"><span class="i18n-cn">文档</span><span class="i18n-en">Docs</span></a>
+    </nav>
+
+    <div class="nav-actions">
+      <button id="lang-toggle" class="icon-btn lang-btn" type="button" aria-label="Switch language" title="Switch language">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg>
+        <span id="lang-label">EN</span>
+      </button>
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Switch theme" title="Switch theme">
+        <svg class="icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon theme-icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <a class="nav-github" href="https://github.com/rhett-lee/nim_duilib" target="_blank" rel="noopener">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5.4v-3.2c0-.9.1-1.3-.4-1.8 2.3-.3 4.7-1.2 4.7-5.2a4 4 0 0 0-1.1-2.8 3.7 3.7 0 0 0-.1-2.8s-.9-.3-3 1.1a10.3 10.3 0 0 0-5.4 0C7.6 4.6 6.7 4.9 6.7 4.9a3.7 3.7 0 0 0-.1 2.8A4 4 0 0 0 5.5 10.5c0 4 2.4 4.9 4.7 5.2-.4.4-.5.9-.5 1.5v3.5"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button id="nav-toggle" class="nav-hamburger" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ==================== Hero ==================== -->
+<section id="hero" class="hero">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+    <span class="hero-grid"></span>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <div class="hero-eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span class="i18n-cn">nim_duilib · C++20 · 跨平台桌面 UI 框架</span>
+        <span class="i18n-en">nim_duilib · C++20 · Cross-platform desktop UI framework</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="i18n-cn">用 XML 与 C++<br><span class="grad-text">构建跨平台桌面界面</span></span>
+        <span class="i18n-en">Build desktop UIs<br><span class="grad-text">with XML and C++</span></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        <span class="i18n-cn">Skia 无窗口渲染、50+ 新增控件与容器、动态主题与多语言，一套代码运行于 Windows、Linux、macOS 与 FreeBSD。源自经典 duilib，持续演进。</span>
+        <span class="i18n-en">Skia windowless rendering, 50+ added controls and containers, dynamic theming and i18n — one codebase for Windows, Linux, macOS and FreeBSD. Evolved from classic duilib.</span>
+      </p>
+
+      <div class="hero-badges">
+        <span class="badge badge-green">MIT</span>
+        <span class="badge badge-blue">C++20</span>
+        <span class="badge badge-cyan">Skia</span>
+        <span class="badge badge-purple">SDL3</span>
+        <span class="badge badge-orange">CEF 156 / 109</span>
+        <span class="badge"><span class="i18n-cn">23 个示例</span><span class="i18n-en">23 Examples</span></span>
+      </div>
+
+      <div class="hero-cta">
+        <a href="https://github.com/rhett-lee/nim_duilib/releases/latest" target="_blank" rel="noopener" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          <span class="i18n-cn">下载体验包</span><span class="i18n-en">Download builds</span>
+        </a>
+        <a href="#quickstart" class="btn btn-ghost">
+          <span class="i18n-cn">快速开始</span><span class="i18n-en">Quick Start</span>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://github.com/rhett-lee/nim_duilib" target="_blank" rel="noopener" class="btn btn-ghost">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5.4v-3.2c0-.9.1-1.3-.4-1.8 2.3-.3 4.7-1.2 4.7-5.2a4 4 0 0 0-1.1-2.8 3.7 3.7 0 0 0-.1-2.8s-.9-.3-3 1.1a10.3 10.3 0 0 0-5.4 0C7.6 4.6 6.7 4.9 6.7 4.9a3.7 3.7 0 0 0-.1 2.8A4 4 0 0 0 5.5 10.5c0 4 2.4 4.9 4.7 5.2-.4.4-.5.9-.5 1.5v3.5"/></svg>
+          <span class="i18n-cn">GitHub 仓库</span><span class="i18n-en">View on GitHub</span>
+        </a>
+      </div>
+
+      <div class="hero-command">
+        <code><span class="cmd-prompt">$</span> python3 build/build.py</code>
+        <button class="copy-btn" type="button" data-copy="python3 build/build.py" aria-label="Copy command" title="Copy">
+          <svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        </button>
+      </div>
+      <p class="hero-command-note">
+        <span class="i18n-cn">一条命令完成依赖准备、编译并生成全部示例</span>
+        <span class="i18n-en">One command prepares dependencies, builds the library and all examples</span>
+      </p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="window-frame">
+        <div class="window-bar">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="window-title">nim_duilib</span>
+          <span class="window-meta">Skia · C++20</span>
+        </div>
+        <div class="window-body">
+          <img class="hero-shot active" data-shot="0" src="../assets/screenshots/controls.png" alt="nim_duilib controls gallery" width="2294" height="1635">
+          <img class="hero-shot" data-shot="1" src="../assets/screenshots/chat.png" alt="nim_duilib chat demo" width="2252" height="1479" loading="lazy">
+          <img class="hero-shot" data-shot="2" src="../assets/screenshots/render01.png" alt="nim_duilib render demo" width="2635" height="1607" loading="lazy">
+        </div>
+      </div>
+
+      <div class="float-chip chip-1">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+        <span><span class="i18n-cn">Skia 渲染</span><span class="i18n-en">Skia Rendering</span></span>
+      </div>
+      <div class="float-chip chip-2">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>
+        <span><span class="i18n-cn">XML 皮肤</span><span class="i18n-en">XML Skins</span></span>
+      </div>
+
+      <div class="hero-tabs" role="tablist" aria-label="Preview examples">
+        <button class="hero-tab active" type="button" role="tab" aria-selected="true" data-shot="0">
+          <span class="i18n-cn">控件大全</span><span class="i18n-en">Controls</span>
+        </button>
+        <button class="hero-tab" type="button" role="tab" aria-selected="false" data-shot="1">
+          <span class="i18n-cn">聊天应用</span><span class="i18n-en">Chat App</span>
+        </button>
+        <button class="hero-tab" type="button" role="tab" aria-selected="false" data-shot="2">
+          <span class="i18n-cn">渲染引擎</span><span class="i18n-en">Rendering</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num">23</div>
+        <div class="stat-label"><span class="i18n-cn">可直接运行的示例程序</span><span class="i18n-en">Runnable example programs</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">50+</div>
+        <div class="stat-label"><span class="i18n-cn">新增控件与容器</span><span class="i18n-en">Added controls &amp; containers</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label"><span class="i18n-cn">桌面平台 · 一套代码</span><span class="i18n-en">Desktop platforms · one codebase</span></div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">1</div>
+        <div class="stat-label"><span class="i18n-cn">条命令完成构建</span><span class="i18n-en">Command to build everything</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Features ==================== -->
+<section id="features" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">核心特性</span><span class="i18n-en">FEATURES</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">为真实桌面应用而生的完整方案</span>
+        <span class="i18n-en">A complete toolkit for real desktop apps</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">从界面描述、渲染引擎到构建打包，覆盖桌面客户端开发的主要环节。</span>
+        <span class="i18n-en">From layout and rendering to packaging — everything a desktop client needs.</span>
+      </p>
+    </div>
+
+    <div class="bento">
+      <!-- A: XML layout -->
+      <article class="bento-card span-2">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6 2 12l6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div>
+        <h3><span class="i18n-cn">XML 布局驱动，界面与逻辑彻底分离</span><span class="i18n-en">XML-driven layouts, cleanly separated from logic</span></h3>
+        <p>
+          <span class="i18n-cn">界面结构、样式与主题都写在 XML 中，业务逻辑留在 C++。调整布局或换肤只需改 XML，不必重新组织代码；配合 XmlPreview 示例还能边改边看。</span>
+          <span class="i18n-en">Structure, styles and themes live in XML; business logic stays in C++. Tweak layout or skin without touching C++ — the XmlPreview example lets you edit and preview live.</span>
+        </p>
+        <div class="code-card" aria-hidden="true">
+<pre><code><span class="tok-tag">&lt;Window</span> <span class="tok-attr">size</span>=<span class="tok-str">"960,640"</span> <span class="tok-attr">shadow_type</span>=<span class="tok-str">"default"</span><span class="tok-tag">&gt;</span>
+  <span class="tok-tag">&lt;VBox</span> <span class="tok-attr">bkcolor</span>=<span class="tok-str">"bg_window_main"</span><span class="tok-tag">&gt;</span>
+    <span class="tok-tag">&lt;Label</span> <span class="tok-attr">text_id</span>=<span class="tok-str">"STRID_TITLE"</span> <span class="tok-attr">font</span>=<span class="tok-str">"system_bold_18"</span><span class="tok-tag">/&gt;</span>
+    <span class="tok-tag">&lt;Button</span> <span class="tok-attr">class</span>=<span class="tok-str">"btn_primary"</span> <span class="tok-attr">text_id</span>=<span class="tok-str">"STRID_OK"</span><span class="tok-tag">/&gt;</span>
+  <span class="tok-tag">&lt;/VBox&gt;</span>
+<span class="tok-tag">&lt;/Window&gt;</span></code></pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag"><span class="i18n-cn">12 种布局</span><span class="i18n-en">12 layout types</span></span>
+          <span class="tag"><span class="i18n-cn">XML 事件绑定</span><span class="i18n-en">XML event binding</span></span>
+          <span class="tag"><span class="i18n-cn">实时预览</span><span class="i18n-en">Live preview</span></span>
+        </div>
+      </article>
+
+      <!-- B: Skia -->
+      <article class="bento-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z"/></svg></div>
+        <h3><span class="i18n-cn">Skia 渲染引擎</span><span class="i18n-en">Skia rendering engine</span></h3>
+        <p>
+          <span class="i18n-cn">基于 Skia 的无窗口渲染，支持 CPU 与 GPU 绘制、矢量图形、文字排版与动画，复杂界面依然流畅。</span>
+          <span class="i18n-en">Skia-powered windowless rendering with CPU and GPU backends, vector graphics, text layout and animation — smooth even on complex UIs.</span>
+        </p>
+        <div class="tag-row">
+          <span class="tag">CPU</span>
+          <span class="tag">GPU</span>
+          <span class="tag"><span class="i18n-cn">矢量绘制</span><span class="i18n-en">Vector drawing</span></span>
+        </div>
+      </article>
+
+      <!-- C: Controls -->
+      <article class="bento-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+        <h3><span class="i18n-cn">50+ 新增控件与容器</span><span class="i18n-en">50+ added controls &amp; containers</span></h3>
+        <p>
+          <span class="i18n-cn">从按钮、列表、树、表格，到 Panel、Popover、Toast、Avatar、Chart、Timeline、Stepper 等现代组件，均可自定义扩展。</span>
+          <span class="i18n-en">From buttons, lists, trees and tables to Panel, Popover, Toast, Avatar, Chart, Timeline and Stepper — all customizable and extensible.</span>
+        </p>
+        <div class="tag-row">
+          <span class="tag"><span class="i18n-cn">虚表列表</span><span class="i18n-en">Virtual lists</span></span>
+          <span class="tag"><span class="i18n-cn">属性表</span><span class="i18n-en">Property grid</span></span>
+          <span class="tag"><span class="i18n-cn">自定义控件</span><span class="i18n-en">Custom controls</span></span>
+        </div>
+      </article>
+
+      <!-- D: Platforms -->
+      <article class="bento-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3><span class="i18n-cn">一套代码，四个平台</span><span class="i18n-en">One codebase, four platforms</span></h3>
+        <p>
+          <span class="i18n-cn">Windows 可用原生窗口或 SDL3；Linux、macOS、FreeBSD 通过 SDL3 管理窗口与输入，同一份 XML 与 C++ 直接构建。</span>
+          <span class="i18n-en">Windows uses native windows or SDL3; Linux, macOS and FreeBSD use SDL3 for windows and input. The same XML and C++ build everywhere.</span>
+        </p>
+        <div class="tag-row">
+          <span class="tag">Windows</span><span class="tag">Linux</span><span class="tag">macOS</span><span class="tag">FreeBSD</span>
+        </div>
+      </article>
+
+      <!-- E: Theme & i18n -->
+      <article class="bento-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="17.5" cy="11" r="1"/></svg></div>
+        <h3><span class="i18n-cn">主题与多语言</span><span class="i18n-en">Theming &amp; i18n</span></h3>
+        <p>
+          <span class="i18n-cn">内置浅色与深色主题、强调色与主题生成工具，运行时切换语言和主题，无需重启程序。</span>
+          <span class="i18n-en">Light and dark themes, accent colors and theme generation tools. Switch language and theme at runtime without restarting.</span>
+        </p>
+        <div class="tag-row">
+          <span class="tag"><span class="i18n-cn">浅色 / 深色</span><span class="i18n-en">Light / Dark</span></span>
+          <span class="tag"><span class="i18n-cn">强调色</span><span class="i18n-en">Accent colors</span></span>
+          <span class="tag"><span class="i18n-cn">动态切换</span><span class="i18n-en">Runtime switch</span></span>
+        </div>
+      </article>
+
+      <!-- F: CEF & WebView2 -->
+      <article class="bento-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></div>
+        <h3><span class="i18n-cn">CEF 与 WebView2</span><span class="i18n-en">CEF &amp; WebView2</span></h3>
+        <p>
+          <span class="i18n-cn">CEF 156 支持 Windows、Linux、macOS，CEF 109 兼容 Windows 7；Windows 还可使用更轻量的 WebView2 控件。</span>
+          <span class="i18n-en">CEF 156 for Windows, Linux and macOS; CEF 109 keeps Windows 7 support. Windows also gets the lightweight WebView2 control.</span>
+        </p>
+        <div class="tag-row">
+          <span class="tag">CEF 156</span><span class="tag">CEF 109</span><span class="tag">WebView2</span>
+        </div>
+      </article>
+
+      <!-- G: Images & animation -->
+      <article class="bento-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3><span class="i18n-cn">图片与动画</span><span class="i18n-en">Images &amp; animation</span></h3>
+        <p>
+          <span class="i18n-cn">图片支持 SVG / PNG / JPG / BMP / GIF / APNG / WEBP / ICO；动画支持 GIF、APNG、WEBP、Lottie JSON 与 PAG，可配置缓动与时长。</span>
+          <span class="i18n-en">Images: SVG, PNG, JPG, BMP, GIF, APNG, WEBP, ICO. Animations: GIF, APNG, WEBP, Lottie JSON and PAG with easing and duration control.</span>
+        </p>
+        <div class="tag-row">
+          <span class="tag">SVG</span><span class="tag">Lottie</span><span class="tag">PAG</span>
+        </div>
+      </article>
+
+      <!-- H: Build & SDK -->
+      <article class="bento-card span-2">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></div>
+        <h3><span class="i18n-cn">统一构建入口与 SDK</span><span class="i18n-en">Unified build entry &amp; SDK</span></h3>
+        <p>
+          <span class="i18n-cn">一条命令完成依赖准备、Skia 编译、库与示例构建。内置 doctor 环境自检、test 单元测试与 pack 出包，支持 CMake find_package 与 MSVC targets。</span>
+          <span class="i18n-en">One command prepares dependencies, compiles Skia and builds the library plus examples. Includes doctor, test and pack, with CMake find_package and MSVC targets.</span>
+        </p>
+        <div class="code-card" aria-hidden="true">
+<pre><code><span class="tok-prompt">$</span> python3 build/build.py doctor
+<span class="tok-ok">[OK]</span> platform windows/x64
+<span class="tok-ok">[OK]</span> cmake 4.0.2
+<span class="tok-prompt">$</span> python3 build/build.py
+<span class="tok-ok">[OK]</span> 编译完成</code></pre>
+        </div>
+        <div class="tag-row">
+          <span class="tag">doctor</span><span class="tag">deps</span><span class="tag">test</span><span class="tag">pack</span><span class="tag">--sdl</span><span class="tag">--dll</span>
+        </div>
+      </article>
+
+      <!-- I: Examples & docs -->
+      <article class="bento-card span-2">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+        <h3><span class="i18n-cn">23 个示例 + 完整文档</span><span class="i18n-en">23 examples + complete docs</span></h3>
+        <p>
+          <span class="i18n-cn">从最小窗口、控件总览到聊天应用、浏览器与多线程，每个示例都能直接作为工程起点；配套控件、布局、事件、主题、部署与迁移文档。</span>
+          <span class="i18n-en">From the minimal window and control gallery to a chat app, browsers and multithreading — every example is a ready starting point, backed by docs on controls, layouts, events, themes, deployment and migration.</span>
+        </p>
+        <div class="tag-row">
+          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.md" target="_blank" rel="noopener"><span class="i18n-cn">快速上手</span><span class="i18n-en">Getting Started</span></a>
+          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.md" target="_blank" rel="noopener"><span class="i18n-cn">控件样式</span><span class="i18n-en">Controls</span></a>
+          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Box.md" target="_blank" rel="noopener"><span class="i18n-cn">容器布局</span><span class="i18n-en">Layouts</span></a>
+          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" target="_blank" rel="noopener"><span class="i18n-cn">示例程序</span><span class="i18n-en">Examples</span></a>
+          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" target="_blank" rel="noopener"><span class="i18n-cn">部署 SDK</span><span class="i18n-en">SDK Deployment</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Gallery ==================== -->
+<section id="gallery" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">界面预览</span><span class="i18n-en">GALLERY</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">看得见的界面效果</span>
+        <span class="i18n-en">See it in action</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">全部截图来自 examples 的实际运行效果，点击可放大查看。</span>
+        <span class="i18n-en">Every screenshot comes from a real example program — click any image to enlarge.</span>
+      </p>
+    </div>
+
+    <div class="gallery-filters" role="group" aria-label="Filter screenshots">
+      <button class="filter-btn active" type="button" data-filter="all"><span class="i18n-cn">全部</span><span class="i18n-en">All</span></button>
+      <button class="filter-btn" type="button" data-filter="controls"><span class="i18n-cn">控件与布局</span><span class="i18n-en">Controls &amp; Layout</span></button>
+      <button class="filter-btn" type="button" data-filter="apps"><span class="i18n-cn">应用示例</span><span class="i18n-en">Apps</span></button>
+      <button class="filter-btn" type="button" data-filter="theme"><span class="i18n-cn">主题与多语言</span><span class="i18n-en">Theme &amp; i18n</span></button>
+      <button class="filter-btn" type="button" data-filter="web"><span class="i18n-cn">网页控件</span><span class="i18n-en">Web</span></button>
+    </div>
+
+    <div class="gallery" id="gallery-grid">
+      <figure class="shot" data-cat="controls">
+        <div class="shot-media"><img src="../assets/screenshots/controls.png" alt="Controls gallery" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">控件大全</span><span class="i18n-en">Controls Gallery</span></span>
+          <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="apps">
+        <div class="shot-media"><img src="../assets/screenshots/chat.png" alt="Chat application" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">聊天应用</span><span class="i18n-en">Chat App</span></span>
+          <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="theme">
+        <div class="shot-media"><img src="../assets/screenshots/ColorTheme.png" alt="Theme and colors" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">主题配色</span><span class="i18n-en">Theme &amp; Colors</span></span>
+          <span class="shot-cat"><span class="i18n-cn">主题</span><span class="i18n-en">Theme</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="apps">
+        <div class="shot-media"><img src="../assets/screenshots/XmlPreview.png" alt="Live XML preview" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">XML 实时预览</span><span class="i18n-en">Live XML Preview</span></span>
+          <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="controls">
+        <div class="shot-media"><img src="../assets/screenshots/VirtualListBox.png" alt="Virtual list" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">虚表列表</span><span class="i18n-en">Virtual List</span></span>
+          <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="apps">
+        <div class="shot-media"><img src="../assets/screenshots/TreeView.png" alt="TreeView file browser" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">树形视图</span><span class="i18n-en">TreeView</span></span>
+          <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="controls">
+        <div class="shot-media"><img src="../assets/screenshots/render01.png" alt="Rendering and image formats" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">渲染与图片格式</span><span class="i18n-en">Rendering &amp; Image Formats</span></span>
+          <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="controls">
+        <div class="shot-media"><img src="../assets/screenshots/panel.png" alt="Collapsible panels" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">折叠面板</span><span class="i18n-en">Collapsible Panels</span></span>
+          <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="theme">
+        <div class="shot-media"><img src="../assets/screenshots/MultiLang.png" alt="Multi-language switching" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">多语言切换</span><span class="i18n-en">Multi-language</span></span>
+          <span class="shot-cat"><span class="i18n-cn">多语言</span><span class="i18n-en">i18n</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="theme">
+        <div class="shot-media"><img src="../assets/screenshots/DpiAware.png" alt="DPI awareness" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">DPI 适配</span><span class="i18n-en">DPI Awareness</span></span>
+          <span class="shot-cat"><span class="i18n-cn">主题</span><span class="i18n-en">Theme</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="web">
+        <div class="shot-media"><img src="../assets/screenshots/CefBrowser.png" alt="CEF multi-tab browser" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">CEF 多标签浏览器</span><span class="i18n-en">CEF Multi-tab Browser</span></span>
+          <span class="shot-cat">CEF</span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="web">
+        <div class="shot-media"><img src="../assets/screenshots/WebView2.png" alt="WebView2 control" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">WebView2 控件</span><span class="i18n-en">WebView2 Control</span></span>
+          <span class="shot-cat">WebView2</span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="apps">
+        <div class="shot-media"><img src="../assets/screenshots/RichEdit.png" alt="RichEdit notepad" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">富文本编辑器</span><span class="i18n-en">RichEdit Notepad</span></span>
+          <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="controls">
+        <div class="shot-media"><img src="../assets/screenshots/ListCtrl.png" alt="ListCtrl table" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">表格控件</span><span class="i18n-en">ListCtrl Table</span></span>
+          <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="controls">
+        <div class="shot-media"><img src="../assets/screenshots/Menu.png" alt="Menus and submenus" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">菜单与子菜单</span><span class="i18n-en">Menus &amp; Submenus</span></span>
+          <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="apps">
+        <div class="shot-media"><img src="../assets/screenshots/threads.png" alt="Thread pool and timers" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">线程池与定时器</span><span class="i18n-en">Threads &amp; Timers</span></span>
+          <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="controls">
+        <div class="shot-media"><img src="../assets/screenshots/MoveControl.png" alt="Drag and drop between containers" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">跨容器拖拽</span><span class="i18n-en">Drag &amp; Drop</span></span>
+          <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
+        </figcaption>
+      </figure>
+      <figure class="shot" data-cat="apps">
+        <div class="shot-media"><img src="../assets/screenshots/basic.png" alt="Minimal basic window" loading="lazy"></div>
+        <figcaption class="shot-caption">
+          <span><span class="i18n-cn">最小窗口示例</span><span class="i18n-en">Minimal Basic Window</span></span>
+          <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Platforms ==================== -->
+<section id="platforms" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">支持平台</span><span class="i18n-en">PLATFORMS</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">覆盖主流桌面系统</span>
+        <span class="i18n-en">Runs on major desktop platforms</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">一套 XML 与 C++ 代码，构建到 Windows、Linux、macOS 与 FreeBSD。</span>
+        <span class="i18n-en">One XML + C++ codebase for Windows, Linux, macOS and FreeBSD.</span>
+      </p>
+    </div>
+
+    <div class="platform-grid">
+      <article class="platform-card">
+        <div class="platform-head">
+          <span class="platform-icon"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M3 5.6 10.4 4.5v7H3V5.6zm8.4-1.3L21 3v8.5h-9.6V4.3zM3 12.5h7.4v7L3 18.4v-5.9zm8.4 0H21V21l-9.6-1.3v-7.2z"/></svg></span>
+          <div>
+            <h3>Windows</h3>
+            <p class="platform-sub">7 / 10 / 11 · x86 / x64 / arm64</p>
+          </div>
+        </div>
+        <ul class="platform-list">
+          <li><span class="i18n-cn">Visual Studio 2022 / 2026 · MSYS2 / MinGW-w64</span><span class="i18n-en">Visual Studio 2022 / 2026 · MSYS2 / MinGW-w64</span></li>
+          <li><span class="i18n-cn">Windows 7 使用 CEF 109；Windows 10+ 默认 CEF 156</span><span class="i18n-en">CEF 109 for Windows 7; CEF 156 by default on Windows 10+</span></li>
+          <li><span class="i18n-cn">VS2017 / 2019 请使用 develop-cpp17 分支</span><span class="i18n-en">VS2017 / 2019: use the develop-cpp17 branch</span></li>
+        </ul>
+        <span class="platform-status status-ok"><span class="i18n-cn">已验证 x64</span><span class="i18n-en">Verified on x64</span></span>
+      </article>
+
+      <article class="platform-card">
+        <div class="platform-head">
+          <span class="platform-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg></span>
+          <div>
+            <h3>Linux</h3>
+            <p class="platform-sub">x64 · Ubuntu / Debian / Fedora / openSUSE / openEuler / UOS</p>
+          </div>
+        </div>
+        <ul class="platform-list">
+          <li><span class="i18n-cn">gcc 10+ · clang 12+</span><span class="i18n-en">gcc 10+ · clang 12+</span></li>
+          <li><span class="i18n-cn">SDL3 窗口引擎 · 支持 CEF 156</span><span class="i18n-en">SDL3 window backend · CEF 156 supported</span></li>
+          <li><span class="i18n-cn">中科方德 / 统信 UOS 需自行升级编译器与 CMake</span><span class="i18n-en">Upgrade compiler and CMake manually on older domestic distros</span></li>
+        </ul>
+        <span class="platform-status status-ok"><span class="i18n-cn">已验证 x64</span><span class="i18n-en">Verified on x64</span></span>
+      </article>
+
+      <article class="platform-card">
+        <div class="platform-head">
+          <span class="platform-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 20h20"/></svg></span>
+          <div>
+            <h3>macOS</h3>
+            <p class="platform-sub">x64 / arm64 · macOS 13+</p>
+          </div>
+        </div>
+        <ul class="platform-list">
+          <li><span class="i18n-cn">Xcode 16+ · AppleClang</span><span class="i18n-en">Xcode 16+ · AppleClang</span></li>
+          <li><span class="i18n-cn">SDL3 窗口引擎 · 支持 CEF 与 App Bundle</span><span class="i18n-en">SDL3 window backend · CEF and App Bundle support</span></li>
+          <li><span class="i18n-cn">支持系统窗口阴影</span><span class="i18n-en">Native window shadows supported</span></li>
+        </ul>
+        <span class="platform-status status-ok"><span class="i18n-cn">已验证 x64</span><span class="i18n-en">Verified on x64</span></span>
+      </article>
+
+      <article class="platform-card">
+        <div class="platform-head">
+          <span class="platform-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg></span>
+          <div>
+            <h3>FreeBSD</h3>
+            <p class="platform-sub">x64 · <span class="i18n-cn">系统自带 clang</span><span class="i18n-en">system clang</span></p>
+          </div>
+        </div>
+        <ul class="platform-list">
+          <li><span class="i18n-cn">SDL3 窗口引擎</span><span class="i18n-en">SDL3 window backend</span></li>
+          <li><span class="i18n-cn">仅 LLVM 编译，不支持 CEF</span><span class="i18n-en">LLVM only; CEF is not supported</span></li>
+          <li><span class="i18n-cn">虚拟机验证通过</span><span class="i18n-en">Verified in a VM</span></li>
+        </ul>
+        <span class="platform-status status-ok"><span class="i18n-cn">已验证 x64</span><span class="i18n-en">Verified on x64</span></span>
+      </article>
+    </div>
+
+    <div class="matrix-wrap">
+      <h3 class="matrix-title"><span class="i18n-cn">平台能力对比</span><span class="i18n-en">Capability matrix</span></h3>
+      <div class="table-scroll">
+        <table class="matrix">
+          <thead>
+            <tr>
+              <th><span class="i18n-cn">能力</span><span class="i18n-en">Capability</span></th>
+              <th>Windows</th>
+              <th>Linux</th>
+              <th>macOS</th>
+              <th>FreeBSD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="i18n-cn">SDL3 窗口引擎</span><span class="i18n-en">SDL3 window backend</span></td>
+              <td><span class="cell-opt"><span class="i18n-cn">可选</span><span class="i18n-en">Optional</span></span></td>
+              <td><span class="cell-yes"><span class="i18n-cn">必需</span><span class="i18n-en">Required</span></span></td>
+              <td><span class="cell-yes"><span class="i18n-cn">必需</span><span class="i18n-en">Required</span></span></td>
+              <td><span class="cell-yes"><span class="i18n-cn">必需</span><span class="i18n-en">Required</span></span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">CEF 网页控件</span><span class="i18n-en">CEF web control</span></td>
+              <td><span class="cell-yes">156 / 109</span></td>
+              <td><span class="cell-yes">156</span></td>
+              <td><span class="cell-yes">156</span></td>
+              <td><span class="cell-no">—</span></td>
+            </tr>
+            <tr>
+              <td>WebView2</td>
+              <td><span class="cell-yes">✓</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">系统窗口阴影</span><span class="i18n-en">Native window shadow</span></td>
+              <td><span class="cell-yes">✓</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-yes">✓</span></td>
+              <td><span class="cell-no">—</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">DPI 独立设置</span><span class="i18n-en">Per-window DPI scaling</span></td>
+              <td><span class="cell-yes">✓</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">PAG 动画</span><span class="i18n-en">PAG animation</span></td>
+              <td><span class="cell-opt"><span class="i18n-cn">MSVC 可选</span><span class="i18n-en">Optional (MSVC)</span></span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">DLL 动态库模式</span><span class="i18n-en">DLL mode</span></td>
+              <td><span class="cell-yes">MSVC</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+              <td><span class="cell-no">—</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-note">
+        <span class="i18n-cn">除系统阴影外，框架在各平台均支持自绘阴影。完整验证环境与用例见仓库 build/testing/docs/test-matrix.md。</span>
+        <span class="i18n-en">Custom-drawn shadows work on every platform; the table only lists native system shadows. See build/testing/docs/test-matrix.md for full verification details.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Quick Start ==================== -->
+<section id="quickstart" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">快速开始</span><span class="i18n-en">QUICK START</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">几步就能跑起来</span>
+        <span class="i18n-en">Up and running in minutes</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">统一入口 <code>python3 build/build.py</code>，Windows 与 Unix 使用同一套命令。不想编译？直接下载 <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Windows 体验包</a>（7z 格式，含 23 个示例，解压后可直接运行）。</span>
+        <span class="i18n-en">One unified entry, <code>python3 build/build.py</code>, works on both Windows and Unix. Prefer no build? Download the <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Windows build</a> (7z, all 23 examples, ready to run after extraction).</span>
+      </p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Build targets">
+      <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-tab="win">
+        <svg class="icon" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M3 5.6 10.4 4.5v7H3V5.6zm8.4-1.3L21 3v8.5h-9.6V4.3zM3 12.5h7.4v7L3 18.4v-5.9zm8.4 0H21V21l-9.6-1.3v-7.2z"/></svg>
+        Windows
+      </button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="unix">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+        Linux / macOS / FreeBSD
+      </button>
+      <button class="tab-btn" type="button" role="tab" aria-selected="false" data-tab="sdk">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg>
+        CMake / SDK
+      </button>
+    </div>
+
+    <div class="tab-panels">
+      <!-- Windows -->
+      <div class="tab-panel active" data-panel="win">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">克隆仓库</span><span class="i18n-en">Clone the repository</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="git clone https://github.com/rhett-lee/nim_duilib.git&#10;cd nim_duilib" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>git clone https://github.com/rhett-lee/nim_duilib.git
+cd nim_duilib</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">环境自检</span><span class="i18n-en">Check the environment</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="python3 build/build.py doctor" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>python3 build/build.py doctor</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">需要 VS 2022/2026（含 C++ 桌面开发与 Windows 11 SDK 10.0.26100+）、Git 2.44+、Python 3.8+ 与 clang（VS 自带 LLVM 或 <code>C:\LLVM</code>）。没有 <code>python3</code> 命令时可改用 <code>py -3</code>，但 Skia 构建仍要求 PATH 中存在 <code>python3</code>。</span>
+                <span class="i18n-en">Requires VS 2022/2026 with the C++ desktop workload and Windows 11 SDK 10.0.26100+, Git 2.44+, Python 3.8+ and clang (VS-bundled LLVM or <code>C:\LLVM</code>). If <code>python3</code> is missing, use <code>py -3</code> to launch build.py — Skia still expects <code>python3</code> on PATH.</span>
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">一键构建库与示例</span><span class="i18n-en">Build the library and examples</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="python3 build/build.py" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>python3 build/build.py</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">首次构建会下载并编译 Skia 与 CEF，建议预留 10 GB 磁盘与 8 GB 内存；完成后日志以 <code>[OK] 编译完成</code> 结束。不需要 CEF 可加 <code>--no-cef</code>。</span>
+                <span class="i18n-en">The first build downloads and compiles Skia and CEF; reserve 10 GB of disk and 8 GB of RAM. It ends with <code>[OK] 编译完成</code>. Skip CEF with <code>--no-cef</code>.</span>
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">运行示例</span><span class="i18n-en">Run an example</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="bin\basic.exe" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>bin\basic.exe</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">全部示例输出在 <code>bin\</code> 目录，例如 <code>controls.exe</code>、<code>chat.exe</code>、<code>render.exe</code>。</span>
+                <span class="i18n-en">All examples are written to <code>bin\</code>, such as <code>controls.exe</code>, <code>chat.exe</code> and <code>render.exe</code>.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unix -->
+      <div class="tab-panel" data-panel="unix">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">克隆仓库</span><span class="i18n-en">Clone the repository</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="git clone https://github.com/rhett-lee/nim_duilib.git&#10;cd nim_duilib" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>git clone https://github.com/rhett-lee/nim_duilib.git
+cd nim_duilib</code></pre>
+              </div>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">环境自检</span><span class="i18n-en">Check the environment</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="python3 build/build.py doctor" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>python3 build/build.py doctor</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">需要 CMake 3.24+、Ninja、Git 2.44+、Python 3.8+，以及 gcc 10+ 或 clang 12+（编译 Skia 需 gcc 11+ / clang 12+）。Linux 还需安装 X11、字体与 OpenGL/EGL 开发包，详见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.md" target="_blank" rel="noopener">Linux 系统依赖</a>。</span>
+                <span class="i18n-en">Requires CMake 3.24+, Ninja, Git 2.44+, Python 3.8+ and gcc 10+ or clang 12+ (Skia needs gcc 11+ / clang 12+). Linux also needs X11, font and OpenGL/EGL development packages — see <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.md" target="_blank" rel="noopener">Linux dependencies</a>.</span>
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">一键构建库与示例</span><span class="i18n-en">Build the library and examples</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="python3 build/build.py" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>python3 build/build.py</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">首次构建会准备并编译 Skia 等依赖，建议预留 10 GB 磁盘与 8 GB 内存。日志以 <code>[OK] 编译完成</code> 结束。</span>
+                <span class="i18n-en">The first build prepares and compiles Skia and other dependencies; reserve 10 GB of disk and 8 GB of RAM. It ends with <code>[OK] 编译完成</code>.</span>
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">运行示例</span><span class="i18n-en">Run an example</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="./bin/basic" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>./bin/basic            # Linux / FreeBSD
+open bin/basic.app     # macOS</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">macOS 默认输出 <code>.app</code> 包，示例 C++ 代码无需修改；构建机需 macOS 14.5+，产物最低支持 macOS 13.0。</span>
+                <span class="i18n-en">macOS builds produce a <code>.app</code> bundle by default with no C++ changes; the build host needs macOS 14.5+ and the product supports macOS 13.0+.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CMake / SDK -->
+      <div class="tab-panel" data-panel="sdk">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">生成 SDK 包</span><span class="i18n-en">Pack the SDK</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="python3 build/build.py pack --with-cef" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>python3 build/build.py pack --with-cef</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">产物在 <code>dist/</code> 目录；不需要 CEF 时去掉 <code>--with-cef</code>，需要附带示例程序时加 <code>--with-examples</code>。</span>
+                <span class="i18n-en">Output lands in <code>dist/</code>; drop <code>--with-cef</code> if you don't need CEF, and add <code>--with-examples</code> to include the examples.</span>
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">在 CMake 工程中接入</span><span class="i18n-en">Consume it from CMake</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="find_package(nim_duilib CONFIG REQUIRED)&#10;target_link_libraries(my_app PRIVATE nim_duilib::duilib)&#10;nim_duilib_copy_runtime(my_app RESOURCES)" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>find_package(nim_duilib CONFIG REQUIRED)
+target_link_libraries(my_app PRIVATE nim_duilib::duilib)
+nim_duilib_copy_runtime(my_app RESOURCES)</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">Windows + Visual Studio 可在 <code>.vcxproj</code> 末尾导入 <code>&lt;SDK根&gt;\msvc\nim_duilib.targets</code>。</span>
+                <span class="i18n-en">For Windows + Visual Studio, import <code>&lt;SDK&gt;\msvc\nim_duilib.targets</code> at the end of your <code>.vcxproj</code>.</span>
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">指定 SDK 路径并构建</span><span class="i18n-en">Point CMake at the SDK and build</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="cmake -B build -DCMAKE_PREFIX_PATH=/path/to/nim_duilib-sdk&#10;cmake --build build" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>cmake -B build -DCMAKE_PREFIX_PATH=/path/to/nim_duilib-sdk
+cmake --build build</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">最小工程可直接参考 <code>examples/basic</code>；完整接入、运行期文件与升级说明见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" target="_blank" rel="noopener">Deployment.md</a>。</span>
+                <span class="i18n-en">Start from <code>examples/basic</code>; see <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener">Deployment.md</a> for runtime files, upgrades and full instructions.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="commands">
+      <h3 class="commands-title"><span class="i18n-cn">常用命令</span><span class="i18n-en">Handy commands</span></h3>
+      <div class="cmd-grid">
+        <div class="cmd">
+          <code>python3 build/build.py doctor</code>
+          <span><span class="i18n-cn">环境自检（只读）</span><span class="i18n-en">Read-only environment check</span></span>
+        </div>
+        <div class="cmd">
+          <code>python3 build/build.py</code>
+          <span><span class="i18n-cn">构建 Release 库与示例</span><span class="i18n-en">Build Release library + examples</span></span>
+        </div>
+        <div class="cmd">
+          <code>python3 build/build.py --config Debug</code>
+          <span><span class="i18n-cn">构建 Debug 配置</span><span class="i18n-en">Build the Debug configuration</span></span>
+        </div>
+        <div class="cmd">
+          <code>python3 build/build.py test</code>
+          <span><span class="i18n-cn">运行单元测试</span><span class="i18n-en">Run unit tests</span></span>
+        </div>
+        <div class="cmd">
+          <code>python3 build/build.py --sdl</code>
+          <span><span class="i18n-cn">Windows 启用 SDL3 窗口引擎</span><span class="i18n-en">Enable SDL3 on Windows</span></span>
+        </div>
+        <div class="cmd">
+          <code>python3 build/build.py --dll</code>
+          <span><span class="i18n-cn">Windows MSVC 动态库模式</span><span class="i18n-en">DLL mode (Windows MSVC)</span></span>
+        </div>
+        <div class="cmd">
+          <code>python3 build/build.py --cef-version 109</code>
+          <span><span class="i18n-cn">使用 CEF 109 兼容 Windows 7</span><span class="i18n-en">CEF 109 for Windows 7</span></span>
+        </div>
+        <div class="cmd">
+          <code>python3 build/build.py --no-cef</code>
+          <span><span class="i18n-cn">跳过 CEF 依赖与示例</span><span class="i18n-en">Skip CEF dependencies and examples</span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <svg class="icon callout-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg>
+      <p>
+        <span class="i18n-cn"><strong>首次构建较慢？</strong>依赖会缓存到仓库同级目录，可用 <code>--deps-root</code> 指定位置、<code>--offline</code> 离线构建、<code>--cef-archive</code> 指定本地 CEF 归档。完整参数见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.md" target="_blank" rel="noopener">构建参考手册</a>。</span>
+        <span class="i18n-en"><strong>First build slow?</strong> Dependencies are cached next to the repo. Use <code>--deps-root</code> to relocate them, <code>--offline</code> for offline builds, or <code>--cef-archive</code> for a local CEF archive. See the <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.en.md" target="_blank" rel="noopener">build reference</a> for every option.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== AI ==================== -->
+<section id="ai" class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">AI 辅助开发</span><span class="i18n-en">AI-ASSISTED</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">让 AI 读懂 nim_duilib</span>
+        <span class="i18n-en">AI that understands nim_duilib</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">内置三套同源技能，配合 Claude Code、WorkBuddy 或 TRAE，用自然语言生成符合框架约定的窗口与布局。</span>
+        <span class="i18n-en">Three equivalent skill sets for Claude Code, WorkBuddy and TRAE generate framework-idiomatic windows and layouts from natural language.</span>
+      </p>
+    </div>
+
+    <div class="ai-layout">
+      <div class="ai-demo">
+        <div class="ai-demo-bar">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span>nim_duilib · AI assistant</span>
+        </div>
+        <pre class="i18n-cn">你：帮我创建一个带侧边栏、搜索框和列表的主窗口
+
+→ /nim-duilib-create-window
+✓ 生成 MainForm.h / MainForm.cpp / MainForm.xml
+✓ 接入主线程、主题与多语言资源
+✓ 按框架约定使用 WindowImplBase 与 XML 事件</pre>
+        <pre class="i18n-en">You: Create a main window with a sidebar, search box and list
+
+→ /nim-duilib-create-window
+✓ Generated MainForm.h / MainForm.cpp / MainForm.xml
+✓ Wired into the main thread, theme and i18n resources
+✓ Follows WindowImplBase and XML event conventions</pre>
+        <div class="skill-chips" aria-label="Built-in skills">
+          <code>/nim-init</code>
+          <code>/nim-duilib-create-window</code>
+          <code>/nim-duilib-xml-layout</code>
+          <code>/nim-duilib-add-control</code>
+          <code>/nim-duilib-event-handler</code>
+          <code>/nim-duilib-theme</code>
+          <code>/nim-duilib-resource-pack</code>
+          <code>nim-duilib-cef-upgrade</code>
+        </div>
+      </div>
+
+      <div class="ai-tools">
+        <article class="ai-tool">
+          <div class="ai-tool-head">
+            <span class="ai-tool-badge">Claude Code</span>
+            <span class="ai-tool-type"><span class="i18n-cn">全局技能</span><span class="i18n-en">Global skills</span></span>
+          </div>
+          <p>
+            <span class="i18n-cn">运行 <code>.claude/register.bat</code>（Windows）或 <code>bash .claude/register.sh</code>（Linux/macOS）注册技能，然后在任意项目中执行 <code>/nim-init</code>，即可通过斜杠命令调用。</span>
+            <span class="i18n-en">Run <code>.claude/register.bat</code> (Windows) or <code>bash .claude/register.sh</code> (Linux/macOS) to register the skills, then use <code>/nim-init</code> in any project and invoke them as slash commands.</span>
+          </p>
+        </article>
+        <article class="ai-tool">
+          <div class="ai-tool-head">
+            <span class="ai-tool-badge">WorkBuddy</span>
+            <span class="ai-tool-type"><span class="i18n-cn">项目级技能</span><span class="i18n-en">Project skill</span></span>
+          </div>
+          <p>
+            <span class="i18n-cn">技能位于 <code>.workbuddy/skills/nim-duilib/</code>，无需注册脚本，在项目内描述需求即可按语义自动触发。</span>
+            <span class="i18n-en">Skills live in <code>.workbuddy/skills/nim-duilib/</code> with no registration script — describe what you need and they trigger automatically.</span>
+          </p>
+        </article>
+        <article class="ai-tool">
+          <div class="ai-tool-head">
+            <span class="ai-tool-badge">TRAE</span>
+            <span class="ai-tool-type"><span class="i18n-cn">项目级技能</span><span class="i18n-en">Project skill</span></span>
+          </div>
+          <p>
+            <span class="i18n-cn">技能位于 <code>.trae/skills/nim-duilib/</code>，同样无需注册，按语义自动触发；三套技能内容同源，维护成本只有一份。</span>
+            <span class="i18n-en">Skills live in <code>.trae/skills/nim-duilib/</code> and trigger semantically with no registration. All three sets share a single source of truth.</span>
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== Docs ==================== -->
+<section id="docs" class="section section-alt">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">文档与示例</span><span class="i18n-en">DOCUMENTATION</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">按任务找到对应的文档</span>
+        <span class="i18n-en">Find the right doc by task</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">从第一个窗口到 SDK 部署，文档与示例配套齐全。</span>
+        <span class="i18n-en">From your first window to SDK deployment — docs and examples go hand in hand.</span>
+      </p>
+    </div>
+
+    <div class="doc-grid">
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.7-6.1 11a22.4 22.4 0 0 1-3.9 2z"/><path d="M9 12H4s.5-3 2-4c1.7-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.7 0-5 0-5"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">快速上手（Windows + VS）</span><span class="i18n-en">Getting Started (VS)</span></span>
+        <span class="doc-desc"><span class="i18n-cn">从零搭建环境并创建第一个窗口</span><span class="i18n-en">Set up and build your first window</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started-CMake.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started-CMake.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started-CMake.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">快速上手（CMake）</span><span class="i18n-en">Getting Started (CMake)</span></span>
+        <span class="doc-desc"><span class="i18n-cn">跨平台 CMake 构建与入门工程</span><span class="i18n-en">Cross-platform CMake build and starter project</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">示例程序（23 个）</span><span class="i18n-en">Examples (23)</span></span>
+        <span class="doc-desc"><span class="i18n-cn">每个示例的用途、入口与截图</span><span class="i18n-en">Purpose, entry points and screenshots</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Window.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Window.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Window.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">窗口样式与阴影</span><span class="i18n-en">Window &amp; Shadow</span></span>
+        <span class="doc-desc"><span class="i18n-cn">窗口属性、标题栏、阴影与 DPI</span><span class="i18n-en">Window properties, title bar, shadow, DPI</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Box.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Box.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Box.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 9v12"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">容器与 12 种布局</span><span class="i18n-en">Box &amp; 12 Layouts</span></span>
+        <span class="doc-desc"><span class="i18n-cn">VBox、流式、瓦片、网格、虚表与面板</span><span class="i18n-en">VBox, flow, tile, grid, virtual and panel</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="8" cy="18" r="2"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">控件属性大全</span><span class="i18n-en">Control Reference</span></span>
+        <span class="doc-desc"><span class="i18n-cn">所有控件的属性、状态与用法</span><span class="i18n-en">Properties, states and usage for every control</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Events.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Events.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Events.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">事件与 XML 事件</span><span class="i18n-en">Events &amp; XML Events</span></span>
+        <span class="doc-desc"><span class="i18n-cn">C++ 回调与 XML 中直接响应控件事件</span><span class="i18n-en">C++ callbacks and XML event handlers</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="17.5" cy="11" r="1"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">主题与配色</span><span class="i18n-en">Theme &amp; Colors</span></span>
+        <span class="doc-desc"><span class="i18n-cn">浅色/深色主题、强调色与主题生成</span><span class="i18n-en">Light/dark themes, accent colors, generation</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">SDK 接入与部署</span><span class="i18n-en">SDK &amp; Deployment</span></span>
+        <span class="doc-desc"><span class="i18n-cn">安装、升级、运行期文件与常见问题</span><span class="i18n-en">Install, upgrade, runtime files and FAQ</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlTools.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlTools.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlTools.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.3 2.3-2.4-.6-.6-2.4 2.3-2.3z"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">XML 编辑辅助工具</span><span class="i18n-en">XML Editing Tools</span></span>
+        <span class="doc-desc"><span class="i18n-cn">错误定位、静态检查与编辑器补全</span><span class="i18n-en">Error locations, linting and editor completion</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3M12 8v8M8 12h8"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">与 duilib 的差异</span><span class="i18n-en">Differences from duilib</span></span>
+        <span class="doc-desc"><span class="i18n-cn">迁移前先核对 50+ 项新增能力与变更</span><span class="i18n-en">Check 50+ additions and changes before migrating</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">完整文档索引</span><span class="i18n-en">Full Documentation Index</span></span>
+        <span class="doc-desc"><span class="i18n-cn">全部文档与主要类简表</span><span class="i18n-en">All docs and the main class reference</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+
+    <div class="docs-more">
+      <a href="https://github.com/rhett-lee/nim_duilib/blob/main/CHANGELOG.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/CHANGELOG.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/CHANGELOG.en.md" target="_blank" rel="noopener"><span class="i18n-cn">更新日志</span><span class="i18n-en">Changelog</span> →</a>
+      <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener"><span class="i18n-cn">发布版本</span><span class="i18n-en">Releases</span> →</a>
+      <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.en.md" target="_blank" rel="noopener"><span class="i18n-cn">构建参考手册</span><span class="i18n-en">Build Reference</span> →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section id="faq" class="section">
+  <div class="container narrow">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">常见问题</span><span class="i18n-en">FAQ</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">新用户常问的几个问题</span>
+        <span class="i18n-en">Questions new users ask most</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">更多排障方法见构建参考手册的排障章节。</span>
+        <span class="i18n-en">More troubleshooting tips live in the build reference.</span>
+      </p>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">首次构建需要多久？要准备什么？</span>
+          <span class="i18n-en">How long does the first build take and what do I need?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">首次构建需要从源码编译 Skia 并下载 CEF，通常需要十几分钟到一小时，建议预留 10 GB 以上磁盘和 8 GB 以上内存。依赖会缓存到仓库同级目录，之后的增量构建不会重复下载与编译；可用 <code>--deps-root</code> 把依赖放到其他磁盘。</p>
+          <p class="i18n-en">The first build compiles Skia from source and downloads CEF, typically taking 10–60 minutes; reserve 10 GB+ of disk and 8 GB+ of RAM. Dependencies are cached next to the repo so later incremental builds skip them. Use <code>--deps-root</code> to store them on another drive.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">Windows 上没有 python3 命令怎么办？</span>
+          <span class="i18n-en">What if Windows has no python3 command?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">把命令开头的 <code>python3</code> 换成 <code>py -3</code> 或指向 Python 3 的 <code>python</code>。注意 Skia 的构建脚本固定调用 <code>python3</code>，需要把 <code>python.exe</code> 复制一份为 <code>python3.exe</code>，并关闭“设置 → 应用 → 高级应用设置 → 应用执行别名”中的相关别名。</p>
+          <p class="i18n-en">Replace <code>python3</code> with <code>py -3</code> or a Python 3 <code>python</code>. Skia's build scripts still call <code>python3</code>, so copy <code>python.exe</code> to <code>python3.exe</code> and disable the Python execution aliases in Windows Settings → Apps → Advanced app settings → App execution aliases.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">如何兼容 Windows 7？</span>
+          <span class="i18n-en">How do I keep Windows 7 compatibility?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">库本身默认兼容 Windows 7 及以上；默认的 CEF 156 要求 Windows 10+，在 Windows 7 上使用网页控件时构建需加 <code>--cef-version 109</code>。如果使用 VS2017 / VS2019，请切换到 <code>develop-cpp17</code> 分支。</p>
+          <p class="i18n-en">The library itself supports Windows 7+. The default CEF 156 requires Windows 10+, so build with <code>--cef-version 109</code> when you need web controls on Windows 7. On VS2017 / VS2019, switch to the <code>develop-cpp17</code> branch.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">一定要启用 CEF 吗？</span>
+          <span class="i18n-en">Is CEF mandatory?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">不是。不需要网页控件时构建加 <code>--no-cef</code> 即可跳过 CEF 的下载、编译与示例，能明显缩短首次构建时间。Windows 上还可以选择更轻量的 WebView2 控件；FreeBSD 与 MinGW 不支持 CEF。</p>
+          <p class="i18n-en">No. Add <code>--no-cef</code> to skip downloading, compiling and shipping CEF when you don't need web content — it cuts first-build time significantly. On Windows you can also use the lighter WebView2 control; FreeBSD and MinGW do not support CEF.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">Linux 下界面文字不显示或找不到 X11？</span>
+          <span class="i18n-en">No text on Linux or X11 not found?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">Linux 需要安装 fontconfig、中文字体以及 X11、OpenGL/EGL 等开发包；缺少时通常表现为 CMake 阶段报 <code>Could not find X11</code> / <code>Freetype</code>，或运行后文字不显示。按发行版整理的安装命令见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.md" target="_blank" rel="noopener">Linux 系统依赖</a>。</p>
+          <p class="i18n-en">Linux needs fontconfig, CJK fonts and X11/OpenGL/EGL development packages. Missing packages usually show up as <code>Could not find X11</code> / <code>Freetype</code> during CMake configure, or as blank text at runtime. See <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.en.md" target="_blank" rel="noopener">Linux dependencies</a> for per-distro commands.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">如何创建自己的应用？有可视化设计器吗？</span>
+          <span class="i18n-en">How do I start my own app? Is there a visual designer?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">最小工程可参考 <code>examples/basic</code>：一个窗口 XML 加少量 C++ 入口代码。正式项目建议生成 SDK 包后按 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" target="_blank" rel="noopener">Deployment.md</a> 接入 CMake 或 MSVC 工程。仓库不包含可视化设计器，界面以 XML + C++ 编写；可以用 <code>XmlPreview</code> 示例边改边看，或用内置 AI 技能从自然语言生成界面代码。</p>
+          <p class="i18n-en">Start from <code>examples/basic</code>: one window XML plus a small C++ entry point. For a real project, pack the SDK and follow <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener">Deployment.md</a> to wire it into CMake or MSVC. There is no visual designer — UIs are written in XML + C++; use the <code>XmlPreview</code> example for live preview, or the built-in AI skills to generate UI code from natural language.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ==================== Footer ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#hero" class="footer-logo">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><rect x="6" y="6" width="7" height="20" rx="2.4" fill="#fff"/><rect x="15" y="6" width="11" height="8.5" rx="2.4" fill="#fff"/><rect x="15" y="17.5" width="11" height="8.5" rx="2.4" fill="#fff" fill-opacity=".72"/></svg>
+          </span>
+          <span>nim_duilib</span>
+        </a>
+        <p>
+          <span class="i18n-cn">基于 C++20 的跨平台桌面 UI 框架：XML 驱动布局 + Skia 渲染。</span>
+          <span class="i18n-en">A C++20 cross-platform desktop UI framework with XML-driven layouts and Skia rendering.</span>
+        </p>
+        <p class="footer-license">MIT License · C++20 · Skia · SDL3</p>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="i18n-cn">项目</span><span class="i18n-en">Project</span></h4>
+        <ul>
+          <li><a href="https://github.com/rhett-lee/nim_duilib" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener"><span class="i18n-cn">发布版本</span><span class="i18n-en">Releases</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/CHANGELOG.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/CHANGELOG.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/CHANGELOG.en.md" target="_blank" rel="noopener"><span class="i18n-cn">更新日志</span><span class="i18n-en">Changelog</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/LICENSE" target="_blank" rel="noopener"><span class="i18n-cn">许可证</span><span class="i18n-en">License</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="i18n-cn">文档</span><span class="i18n-en">Docs</span></h4>
+        <ul>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.en.md" target="_blank" rel="noopener"><span class="i18n-cn">快速上手</span><span class="i18n-en">Getting Started</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.en.md" target="_blank" rel="noopener"><span class="i18n-cn">示例程序</span><span class="i18n-en">Examples</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.en.md" target="_blank" rel="noopener"><span class="i18n-cn">文档索引</span><span class="i18n-en">Doc Index</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener"><span class="i18n-cn">SDK 部署</span><span class="i18n-en">SDK Deployment</span></a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4><span class="i18n-cn">相关</span><span class="i18n-en">Related</span></h4>
+        <ul>
+          <li><a href="https://github.com/netease-im/NIM_Duilib_Framework/" target="_blank" rel="noopener">NIM_Duilib_Framework</a></li>
+          <li><a href="https://github.com/duilib/duilib" target="_blank" rel="noopener"><span class="i18n-cn">经典 duilib</span><span class="i18n-en">Classic duilib</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/build-reference.en.md" target="_blank" rel="noopener"><span class="i18n-cn">构建参考手册</span><span class="i18n-en">Build Reference</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.en.md" target="_blank" rel="noopener"><span class="i18n-cn">与 duilib 的差异</span><span class="i18n-en">Differences from duilib</span></a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2024-<span id="year">2026</span> nim_duilib. <span class="i18n-cn">MIT 许可协议</span><span class="i18n-en">MIT License</span>.</p>
+      <p><span class="i18n-cn">用 C++ 与 Skia 构建</span><span class="i18n-en">Built with C++ and Skia</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== Lightbox ==================== -->
+<div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+  <button class="lb-close" type="button" aria-label="Close">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous screenshot">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </button>
+  <figure class="lb-figure">
+    <img id="lightbox-img" src="" alt="">
+    <figcaption class="lb-caption">
+      <span id="lightbox-caption"></span>
+      <span id="lightbox-counter" class="lb-counter"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next screenshot">
+    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+  </button>
+</div>
+
+<button id="to-top" class="to-top" type="button" aria-label="Back to top" title="Back to top">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/main.js"></script>
+</body>
+</html>
