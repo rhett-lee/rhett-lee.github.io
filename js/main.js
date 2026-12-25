@@ -107,7 +107,11 @@
     } else if (html.getAttribute('data-lang') === 'en' || html.getAttribute('data-lang') === 'cn') {
       lang = html.getAttribute('data-lang');
     } else {
-      lang = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'cn' : 'en';
+      // /en/ 页面通过 data-default-lang 固定英文，避免爬虫与首次访问看到中文
+      var fallback = html.getAttribute('data-default-lang');
+      lang = (fallback === 'en' || fallback === 'cn')
+        ? fallback
+        : ((navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'cn' : 'en');
     }
     applyLang(lang);
   }
@@ -497,6 +501,14 @@
     if (langBtn) {
       langBtn.addEventListener('click', function () {
         var next = currentLang() === 'cn' ? 'en' : 'cn';
+        // 本地化页面（/ 与 /en/）由 data-alt-href 声明另一语言的地址：
+        // 点击时跳转到对应语言页，语言偏好跟随目标页面，避免同一 URL 出现两套内容。
+        var alt = html.getAttribute('data-alt-href');
+        if (alt) {
+          try { localStorage.setItem(langKey, next); } catch (e) { /* ignore */ }
+          window.location.href = alt;
+          return;
+        }
         applyLang(next);
         try { localStorage.setItem(langKey, next); } catch (e) { /* ignore */ }
       });

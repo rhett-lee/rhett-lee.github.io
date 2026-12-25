@@ -1,12 +1,49 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark" data-lang="cn">
+<html lang="zh-CN" data-theme="dark" data-lang="cn" data-alt-href="/en/">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>nim_duilib - 跨平台 C++ 桌面 UI 框架</title>
   <meta name="description" content="nim_duilib 是一款基于 C++20 的跨平台桌面 UI 框架：XML 驱动布局 + Skia 渲染，支持 Windows、Linux、macOS 与 FreeBSD。">
+  <meta name="keywords" content="nim_duilib, duilib, C++20, 跨平台, 桌面 UI 框架, Skia, XML 布局, CEF, WebView2, SDL3">
+  <link rel="canonical" href="https://rhett-lee.github.io/">
+  <link rel="alternate" hreflang="zh-CN" href="https://rhett-lee.github.io/">
+  <link rel="alternate" hreflang="en" href="https://rhett-lee.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://rhett-lee.github.io/">
   <meta name="theme-color" content="#070b14">
+  <!-- Open Graph / 社交分享 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="nim_duilib">
+  <meta property="og:title" content="nim_duilib - 跨平台 C++ 桌面 UI 框架">
+  <meta property="og:description" content="XML 布局 + Skia 渲染的 C++20 桌面 UI 框架，50+ 新增控件与容器，支持 Windows、Linux、macOS 与 FreeBSD。">
+  <meta property="og:url" content="https://rhett-lee.github.io/">
+  <meta property="og:image" content="https://rhett-lee.github.io/assets/og-cover.png">
+  <meta property="og:image:alt" content="nim_duilib 控件与界面预览">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="nim_duilib - 跨平台 C++ 桌面 UI 框架">
+  <meta name="twitter:description" content="XML 布局 + Skia 渲染的 C++20 桌面 UI 框架，支持 Windows、Linux、macOS 与 FreeBSD。">
+  <meta name="twitter:image" content="https://rhett-lee.github.io/assets/og-cover.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "nim_duilib",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Windows, Linux, macOS, FreeBSD",
+      "programmingLanguage": "C++20",
+      "description": "基于 duilib 演进的跨平台 C++20 桌面 UI 框架：XML 驱动布局 + Skia 渲染，支持 Windows、Linux、macOS 与 FreeBSD。",
+      "url": "https://rhett-lee.github.io/",
+      "codeRepository": "https://github.com/rhett-lee/nim_duilib",
+      "downloadUrl": "https://github.com/rhett-lee/nim_duilib/releases",
+      "license": "https://opensource.org/licenses/MIT",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }
+  </script>
   <link rel="stylesheet" href="css/style.css">
   <script>
     (function () {
@@ -18,7 +55,13 @@
         document.documentElement.setAttribute('data-theme', t);
         var l = localStorage.getItem('nim-lang');
         if (l !== 'cn' && l !== 'en') {
-          l = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'cn' : 'en';
+          // /en/ 页面用 data-default-lang 固定英文首屏，便于搜索引擎抓取
+          var d = document.documentElement.getAttribute('data-default-lang');
+          if (d === 'cn' || d === 'en') {
+            l = d;
+          } else {
+            l = (navigator.language || 'zh').toLowerCase().indexOf('zh') === 0 ? 'cn' : 'en';
+          }
         }
         document.documentElement.setAttribute('data-lang', l);
         document.documentElement.lang = l === 'en' ? 'en' : 'zh-CN';
