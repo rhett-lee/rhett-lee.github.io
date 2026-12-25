@@ -1159,6 +1159,22 @@ html[data-theme="light"] .orb { opacity: 0.36; }
   margin-top: 12px;
 }
 
+/* 选型对比：与前一块（支持平台）同为普通底色，用上边框分隔 */
+.compare-section { border-top: 1px solid var(--border); }
+
+.matrix--compare { min-width: 820px; }
+
+.matrix--compare td:first-child { white-space: nowrap; }
+
+.matrix--compare th:nth-child(2),
+.matrix--compare td:nth-child(2) {
+  background: var(--accent-soft);
+  color: var(--text);
+  font-weight: 600;
+}
+
+.matrix--compare thead th:nth-child(2) { color: var(--accent); }
+
 /* ==========================================================================
    11. Quick Start
    ========================================================================== */

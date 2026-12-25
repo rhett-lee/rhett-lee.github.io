@@ -96,6 +96,7 @@
       <a href="#features"><span class="i18n-cn">特性</span><span class="i18n-en">Features</span></a>
       <a href="#gallery"><span class="i18n-cn">界面</span><span class="i18n-en">Gallery</span></a>
       <a href="#platforms"><span class="i18n-cn">平台</span><span class="i18n-en">Platforms</span></a>
+      <a href="#compare"><span class="i18n-cn">对比</span><span class="i18n-en">Compare</span></a>
       <a href="#quickstart"><span class="i18n-cn">快速开始</span><span class="i18n-en">Quick Start</span></a>
       <a href="#ai"><span class="i18n-cn">AI 辅助</span><span class="i18n-en">AI</span></a>
       <a href="#docs"><span class="i18n-cn">文档</span><span class="i18n-en">Docs</span></a>
@@ -719,6 +720,93 @@
 </section>
 
 <!-- ==================== Quick Start ==================== -->
+<section id="compare" class="section compare-section">
+  <div class="container">
+    <div class="section-head">
+      <span class="section-eyebrow"><span class="i18n-cn">选型对比</span><span class="i18n-en">COMPARISON</span></span>
+      <h2 class="section-title">
+        <span class="i18n-cn">与其他桌面 UI 方案怎么选</span>
+        <span class="i18n-en">How it compares with other desktop UI options</span>
+      </h2>
+      <p class="section-subtitle">
+        <span class="i18n-cn">按公开资料整理的客观差异，帮助你判断 nim_duilib、Qt Widgets、Dear ImGui 与 Electron 各自适合什么场景。</span>
+        <span class="i18n-en">An objective summary based on public documentation, to help you decide where nim_duilib, Qt Widgets, Dear ImGui and Electron each fit best.</span>
+      </p>
+    </div>
+
+    <div class="matrix-wrap">
+      <div class="table-scroll">
+        <table class="matrix matrix--compare">
+          <thead>
+            <tr>
+              <th><span class="i18n-cn">维度</span><span class="i18n-en">Aspect</span></th>
+              <th>nim_duilib</th>
+              <th>Qt Widgets</th>
+              <th>Dear ImGui</th>
+              <th>Electron</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="i18n-cn">定位</span><span class="i18n-en">Positioning</span></td>
+              <td><span class="i18n-cn">桌面客户端 UI 框架，自绘 + XML 布局</span><span class="i18n-en">Desktop client UI framework, self-drawn with XML layouts</span></td>
+              <td><span class="i18n-cn">全功能应用与界面框架</span><span class="i18n-en">Full-featured application and UI framework</span></td>
+              <td><span class="i18n-cn">即时模式 GUI，偏工具与调试界面</span><span class="i18n-en">Immediate-mode GUI, suited to tools and debug UIs</span></td>
+              <td><span class="i18n-cn">用 Web 技术包装桌面应用</span><span class="i18n-en">Web technologies wrapped as desktop apps</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">界面描述</span><span class="i18n-en">UI authoring</span></td>
+              <td><span class="i18n-cn">XML 控件树，可在运行时加载与换肤</span><span class="i18n-en">XML control tree, loadable and themeable at runtime</span></td>
+              <td><span class="i18n-cn">C++ 代码或 Qt Designer 的 .ui 文件</span><span class="i18n-en">C++ code or .ui files from Qt Designer</span></td>
+              <td><span class="i18n-cn">纯 C++ 即时模式绘制代码</span><span class="i18n-en">Immediate-mode drawing code in C++</span></td>
+              <td><span class="i18n-cn">HTML / CSS / JavaScript</span><span class="i18n-en">HTML / CSS / JavaScript</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">渲染方式</span><span class="i18n-en">Rendering</span></td>
+              <td><span class="i18n-cn">Skia 无窗口渲染（GPU / 软件）</span><span class="i18n-en">Skia windowless rendering (GPU or software)</span></td>
+              <td><span class="i18n-cn">原生控件 + QPainter / Qt Quick</span><span class="i18n-en">Native widgets plus QPainter / Qt Quick</span></td>
+              <td><span class="i18n-cn">OpenGL / Vulkan / DirectX 后端</span><span class="i18n-en">OpenGL / Vulkan / DirectX backends</span></td>
+              <td><span class="i18n-cn">内嵌 Chromium 内核</span><span class="i18n-en">Bundled Chromium engine</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">依赖与体积</span><span class="i18n-en">Dependencies &amp; size</span></td>
+              <td><span class="i18n-cn">静态链接，无框架运行时；SDK 压缩包 16.4 MB</span><span class="i18n-en">Static linking, no framework runtime; 16.4 MB SDK archive</span></td>
+              <td><span class="i18n-cn">需随包 Qt 库，通常数十 MB 起</span><span class="i18n-en">Ships Qt libraries, usually tens of MB</span></td>
+              <td><span class="i18n-cn">头文件 + 图形后端，几乎不增体积</span><span class="i18n-en">Headers plus a graphics backend, tiny footprint</span></td>
+              <td><span class="i18n-cn">每个应用内嵌 Chromium，100 MB 级</span><span class="i18n-en">Chromium bundled per app, 100 MB class</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">许可</span><span class="i18n-en">License</span></td>
+              <td>MIT</td>
+              <td><span class="i18n-cn">LGPL / 商业许可</span><span class="i18n-en">LGPL / commercial</span></td>
+              <td>MIT</td>
+              <td>MIT</td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">典型场景</span><span class="i18n-en">Typical use</span></td>
+              <td><span class="i18n-cn">聊天、工具、管理端等桌面客户端</span><span class="i18n-en">Chat, tools and admin desktop clients</span></td>
+              <td><span class="i18n-cn">大型跨平台应用、系统级集成</span><span class="i18n-en">Large cross-platform apps with deep OS integration</span></td>
+              <td><span class="i18n-cn">调试面板、编辑器工具、可视化</span><span class="i18n-en">Debug panels, editor tools, visualizations</span></td>
+              <td><span class="i18n-cn">Web 团队快速交付桌面端</span><span class="i18n-en">Web teams shipping desktop quickly</span></td>
+            </tr>
+            <tr>
+              <td><span class="i18n-cn">上手成本</span><span class="i18n-en">Learning curve</span></td>
+              <td><span class="i18n-cn">熟悉 duilib 者可直接迁移；XML 属性需查文档</span><span class="i18n-en">Straightforward for duilib users; XML attributes need the docs</span></td>
+              <td><span class="i18n-cn">中：信号槽、moc 与部署流程</span><span class="i18n-en">Medium: signals/slots, moc and deployment</span></td>
+              <td><span class="i18n-cn">低：API 直观，但布局要手写</span><span class="i18n-en">Low: simple API, hand-written layout</span></td>
+              <td><span class="i18n-cn">前端低；原生能力需额外桥接</span><span class="i18n-en">Low for web devs; native features need bridges</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="matrix-note">
+        <span class="i18n-cn">对比按各项目公开资料与默认配置整理（2026-12），体积以发布包口径示意，实际随功能与目标平台变化；不含倾向性评价。</span>
+        <span class="i18n-en">Compiled from public documentation and default configurations (Dec 2026). Sizes are indicative release-package figures and vary with features and target platforms; no preference is implied.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
 <section id="quickstart" class="section section-alt">
   <div class="container">
     <div class="section-head">
