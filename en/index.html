@@ -29,6 +29,8 @@
   <meta name="twitter:description" content="C++20 desktop UI framework with XML layouts and Skia rendering for Windows, Linux, macOS and FreeBSD.">
   <meta name="twitter:image" content="https://rhett-lee.github.io/assets/og-cover.png">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <!-- 首屏 LCP 图：预加载并提高优先级 -->
+  <link rel="preload" as="image" href="../assets/screenshots/controls.webp" fetchpriority="high">
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -203,9 +205,9 @@
           <span class="window-meta">Skia · C++20</span>
         </div>
         <div class="window-body">
-          <img class="hero-shot active" data-shot="0" src="../assets/screenshots/controls.png" alt="nim_duilib controls gallery" width="2294" height="1635">
-          <img class="hero-shot" data-shot="1" src="../assets/screenshots/chat.png" alt="nim_duilib chat demo" width="2252" height="1479" loading="lazy">
-          <img class="hero-shot" data-shot="2" src="../assets/screenshots/render01.png" alt="nim_duilib render demo" width="2635" height="1607" loading="lazy">
+          <img class="hero-shot active" data-shot="0" src="../assets/screenshots/controls.webp" alt="nim_duilib controls gallery" width="2294" height="1635" fetchpriority="high">
+          <img class="hero-shot" data-shot="1" src="../assets/screenshots/chat.webp" alt="nim_duilib chat demo" width="2252" height="1479" loading="lazy">
+          <img class="hero-shot" data-shot="2" src="../assets/screenshots/render01.webp" alt="nim_duilib render demo" width="2635" height="1607" loading="lazy">
         </div>
       </div>
 
@@ -442,126 +444,126 @@
 
     <div class="gallery" id="gallery-grid">
       <figure class="shot" data-cat="controls">
-        <div class="shot-media"><img src="../assets/screenshots/controls.png" alt="Controls gallery" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/controls.webp" alt="Controls gallery" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">控件大全</span><span class="i18n-en">Controls Gallery</span></span>
           <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="apps">
-        <div class="shot-media"><img src="../assets/screenshots/chat.png" alt="Chat application" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/chat.webp" alt="Chat application" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">聊天应用</span><span class="i18n-en">Chat App</span></span>
           <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="theme">
-        <div class="shot-media"><img src="../assets/screenshots/ColorTheme.png" alt="Theme and colors" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/ColorTheme.webp" alt="Theme and colors" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">主题配色</span><span class="i18n-en">Theme &amp; Colors</span></span>
           <span class="shot-cat"><span class="i18n-cn">主题</span><span class="i18n-en">Theme</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="apps">
-        <div class="shot-media"><img src="../assets/screenshots/XmlPreview.png" alt="Live XML preview" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/XmlPreview.webp" alt="Live XML preview" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">XML 实时预览</span><span class="i18n-en">Live XML Preview</span></span>
           <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="controls">
-        <div class="shot-media"><img src="../assets/screenshots/VirtualListBox.png" alt="Virtual list" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/VirtualListBox.webp" alt="Virtual list" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">虚表列表</span><span class="i18n-en">Virtual List</span></span>
           <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="apps">
-        <div class="shot-media"><img src="../assets/screenshots/TreeView.png" alt="TreeView file browser" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/TreeView.webp" alt="TreeView file browser" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">树形视图</span><span class="i18n-en">TreeView</span></span>
           <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="controls">
-        <div class="shot-media"><img src="../assets/screenshots/render01.png" alt="Rendering and image formats" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/render01.webp" alt="Rendering and image formats" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">渲染与图片格式</span><span class="i18n-en">Rendering &amp; Image Formats</span></span>
           <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="controls">
-        <div class="shot-media"><img src="../assets/screenshots/panel.png" alt="Collapsible panels" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/panel.webp" alt="Collapsible panels" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">折叠面板</span><span class="i18n-en">Collapsible Panels</span></span>
           <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="theme">
-        <div class="shot-media"><img src="../assets/screenshots/MultiLang.png" alt="Multi-language switching" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/MultiLang.webp" alt="Multi-language switching" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">多语言切换</span><span class="i18n-en">Multi-language</span></span>
           <span class="shot-cat"><span class="i18n-cn">多语言</span><span class="i18n-en">i18n</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="theme">
-        <div class="shot-media"><img src="../assets/screenshots/DpiAware.png" alt="DPI awareness" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/DpiAware.webp" alt="DPI awareness" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">DPI 适配</span><span class="i18n-en">DPI Awareness</span></span>
           <span class="shot-cat"><span class="i18n-cn">主题</span><span class="i18n-en">Theme</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="web">
-        <div class="shot-media"><img src="../assets/screenshots/CefBrowser.png" alt="CEF multi-tab browser" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/CefBrowser.webp" alt="CEF multi-tab browser" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">CEF 多标签浏览器</span><span class="i18n-en">CEF Multi-tab Browser</span></span>
           <span class="shot-cat">CEF</span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="web">
-        <div class="shot-media"><img src="../assets/screenshots/WebView2.png" alt="WebView2 control" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/WebView2.webp" alt="WebView2 control" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">WebView2 控件</span><span class="i18n-en">WebView2 Control</span></span>
           <span class="shot-cat">WebView2</span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="apps">
-        <div class="shot-media"><img src="../assets/screenshots/RichEdit.png" alt="RichEdit notepad" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/RichEdit.webp" alt="RichEdit notepad" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">富文本编辑器</span><span class="i18n-en">RichEdit Notepad</span></span>
           <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="controls">
-        <div class="shot-media"><img src="../assets/screenshots/ListCtrl.png" alt="ListCtrl table" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/ListCtrl.webp" alt="ListCtrl table" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">表格控件</span><span class="i18n-en">ListCtrl Table</span></span>
           <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="controls">
-        <div class="shot-media"><img src="../assets/screenshots/Menu.png" alt="Menus and submenus" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/Menu.webp" alt="Menus and submenus" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">菜单与子菜单</span><span class="i18n-en">Menus &amp; Submenus</span></span>
           <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="apps">
-        <div class="shot-media"><img src="../assets/screenshots/threads.png" alt="Thread pool and timers" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/threads.webp" alt="Thread pool and timers" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">线程池与定时器</span><span class="i18n-en">Threads &amp; Timers</span></span>
           <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="controls">
-        <div class="shot-media"><img src="../assets/screenshots/MoveControl.png" alt="Drag and drop between containers" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/MoveControl.webp" alt="Drag and drop between containers" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">跨容器拖拽</span><span class="i18n-en">Drag &amp; Drop</span></span>
           <span class="shot-cat"><span class="i18n-cn">控件</span><span class="i18n-en">Controls</span></span>
         </figcaption>
       </figure>
       <figure class="shot" data-cat="apps">
-        <div class="shot-media"><img src="../assets/screenshots/basic.png" alt="Minimal basic window" loading="lazy"></div>
+        <div class="shot-media"><img src="../assets/screenshots/basic.webp" alt="Minimal basic window" loading="lazy"></div>
         <figcaption class="shot-caption">
           <span><span class="i18n-cn">最小窗口示例</span><span class="i18n-en">Minimal Basic Window</span></span>
           <span class="shot-cat"><span class="i18n-cn">应用</span><span class="i18n-en">App</span></span>
