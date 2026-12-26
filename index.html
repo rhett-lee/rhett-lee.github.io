@@ -74,11 +74,17 @@
 
 <script src="https://cdn.jsdelivr.net/npm/counterapi/dist/counter.browser.min.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const counter = new Counter({ workspace: 'rhett-lis-team-6029' });
-
-    // Increment the view count when the page loads
-    counter.up('github-io-page-views-counter');
+  // 访问计数：第三方 CDN 被拦截或加载失败时静默跳过，不影响页面渲染与交互。
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof Counter !== 'function') {
+        return;
+      }
+      var counter = new Counter({ workspace: 'rhett-lis-team-6029' });
+      counter.up('github-io-page-views-counter');
+    } catch (e) {
+      // 统计失败不影响页面功能
+    }
   });
 </script>
 
@@ -1322,6 +1328,65 @@ cmake --build build</code></pre>
           <p class="i18n-en">Start from <code>examples/basic</code>: one window XML plus a small C++ entry point. For a real project, pack the SDK and follow <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener">Deployment.md</a> to wire it into CMake or MSVC. There is no visual designer — UIs are written in XML + C++; use the <code>XmlPreview</code> example for live preview, or the built-in AI skills to generate UI code from natural language.</p>
         </div>
       </details>
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">和 Qt、Dear ImGui、Electron 有什么区别？</span>
+          <span class="i18n-en">How is it different from Qt, Dear ImGui or Electron?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">简单说：nim_duilib 用 XML 描述界面、Skia 自绘，运行时不需要额外的框架库，适合聊天、工具、管理端这类桌面客户端；Qt 覆盖面更广、生态更成熟但体积与部署更重；Dear ImGui 是即时模式，更适合调试面板与工具窗口；Electron 用 Web 技术，体积大但前端团队上手快。逐项对比见<a href="#compare">选型对比</a>。</p>
+          <p class="i18n-en">In short: nim_duilib describes UIs in XML and renders them with Skia, with no extra framework runtime — a good fit for chat, utility and admin desktop clients. Qt is broader and more mature but heavier to ship; Dear ImGui is immediate-mode and better for debug panels and tool windows; Electron uses web tech, ships large but is quick for frontend teams. See the <a href="#compare">comparison table</a> for details.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">已有的 duilib 项目怎么迁移过来？</span>
+          <span class="i18n-en">How do I migrate an existing duilib project?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">大部分 XML 布局与控件属性保持兼容，主要改动集中在渲染与平台适配层。建议步骤：先用同一份 XML 跑通窗口与主界面，再按 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.en.md" target="_blank" rel="noopener">与 duilib 的差异</a>逐项替换 API，最后处理自绘控件与资源路径。使用 VS2017 / VS2019 时切到 <code>develop-cpp17</code> 分支。</p>
+          <p class="i18n-en">Most XML layouts and control attributes stay compatible; the work is mainly in the rendering and platform layer. A practical order: get the window and main layout running with the same XML, then walk through <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Differences.en.md" target="_blank" rel="noopener">Differences from duilib</a> to replace APIs, and finally adapt custom-drawn controls and resource paths. On VS2017 / VS2019, switch to the <code>develop-cpp17</code> branch.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">能编译到 WebAssembly 或浏览器里运行吗？</span>
+          <span class="i18n-en">Can it target WebAssembly or run in a browser?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">不支持。nim_duilib 面向原生桌面窗口，依赖 Skia 的原生渲染后端与系统窗口、输入法、拖放等能力，暂未提供 WebAssembly 目标。需要 Web 内容时可以嵌入 CEF 或 WebView2 控件，用网页承载局部界面。</p>
+          <p class="i18n-en">No. nim_duilib targets native desktop windows and relies on Skia's native backends plus OS windowing, IME and drag-and-drop; there is no WebAssembly target. When you need web content, embed a CEF or WebView2 control and host that part of the UI as a web page.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">高 DPI 与多屏不同缩放怎么处理？</span>
+          <span class="i18n-en">How are high DPI and mixed-DPI monitors handled?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">框架内置 DPI 感知，界面按逻辑像素布局、由框架换算到物理像素，因此同一份 XML 在 100%/150%/200% 缩放下无需改动。Windows 上还支持按窗口单独设置缩放比例；图片资源建议按 1x / 2x 提供，避免放大发虚。</p>
+          <p class="i18n-en">The framework is DPI-aware: layouts use logical pixels and are scaled to physical pixels, so one XML works at 100%/150%/200%. On Windows you can also set the scale per window. Provide 1x / 2x image assets to avoid upscaled blur.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary>
+          <span class="i18n-cn">有 vcpkg / Conan / AUR 之类的包吗？</span>
+          <span class="i18n-en">Are there vcpkg / Conan / AUR packages?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+        </summary>
+        <div class="faq-body">
+          <p class="i18n-cn">目前没有官方包管理器条目，推荐直接用 <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Releases</a> 里的 Windows SDK 包（含头文件、库与 CMake/MSVC 接入文件），或按构建参考手册从源码构建。若你自行封装了 vcpkg / Conan / AUR 包，欢迎提交到 Discussions 分享。</p>
+          <p class="i18n-en">There are no official package-manager entries yet. Use the Windows SDK archive from <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Releases</a> (headers, libraries and CMake/MSVC integration files), or build from source with the build reference. If you package it for vcpkg / Conan / AUR, feel free to share it in Discussions.</p>
+        </div>
+      </details>
     </div>
   </div>
 </section>
@@ -1379,6 +1444,10 @@ cmake --build build</code></pre>
 
     <div class="footer-bottom">
       <p>© 2024-<span id="year">2026</span> nim_duilib. <span class="i18n-cn">MIT 许可协议</span><span class="i18n-en">MIT License</span>.</p>
+      <p class="footer-privacy">
+        <span class="i18n-cn">本站仅用第三方计数服务（jsDelivr + CounterAPI）统计访问次数，不采集个人信息、不使用 Cookie 追踪。</span>
+        <span class="i18n-en">This site only counts page views through a third-party counter (jsDelivr + CounterAPI); no personal data or tracking cookies are collected.</span>
+      </p>
       <p><span class="i18n-cn">用 C++ 与 Skia 构建</span><span class="i18n-en">Built with C++ and Skia</span></p>
     </div>
   </div>
