@@ -21,9 +21,20 @@
 - SDK 使用说明 / SDK guide: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md
 - 包管理器接入 / Package managers: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md
 - 控件文档 / Controls: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.md
+- 窗口 / Window: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Window.md
+- 自绘制标题栏 / Title bar: https://github.com/rhett-lee/nim_duilib/blob/main/docs/TitleBar.md
+- 窗口阴影 / Window shadow: https://github.com/rhett-lee/nim_duilib/blob/main/docs/WindowShadow.md
+- XML 节点名称 / XML node names: https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlNode.md
+- XML 事件 / XML events: https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlEvents.md
 - 全局样式 / Global styles: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Global.md
-- 主题与多语言 / Theming & i18n: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md
+- 主题与配色 / Theme: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md
+- 主题颜色配置规范 / Theme colors: https://github.com/rhett-lee/nim_duilib/blob/main/docs/ThemeColor.md
 - 多语言 / Multi-language: https://github.com/rhett-lee/nim_duilib/blob/main/docs/MultiLang.md
+- 菜单 / Menu: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Menu.md
+- 浏览器地址栏 / URL bar: https://github.com/rhett-lee/nim_duilib/blob/main/docs/UrlBar.md
+- 模态消息框 / Message box: https://github.com/rhett-lee/nim_duilib/blob/main/docs/MessageBox.md
+- 非模态通知框 / Toast: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Toast.md
+- 系统原生通知 / System notifications: https://github.com/rhett-lee/nim_duilib/blob/main/docs/SystemNotification.md
 - CEF 集成 / CEF: https://github.com/rhett-lee/nim_duilib/blob/main/docs/CEF.md
 - 贡献指南 / Contributing: https://github.com/rhett-lee/nim_duilib/blob/main/CONTRIBUTING.md
 
