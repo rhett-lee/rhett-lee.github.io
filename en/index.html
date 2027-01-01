@@ -384,8 +384,8 @@
         <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17l6-5-6-5M12 19h8"/></svg></div>
         <h3><span class="i18n-cn">统一构建入口与 SDK</span><span class="i18n-en">Unified build entry &amp; SDK</span></h3>
         <p>
-          <span class="i18n-cn">一条命令完成依赖准备、Skia 编译、库与示例构建。内置 doctor 环境自检、test 单元测试与 pack 出包，支持 CMake find_package 与 MSVC targets。</span>
-          <span class="i18n-en">One command prepares dependencies, compiles Skia and builds the library plus examples. Includes doctor, test and pack, with CMake find_package and MSVC targets.</span>
+          <span class="i18n-cn">一条命令完成依赖准备、Skia 编译、库与示例构建。内置 doctor 环境自检、test 单元测试与 pack 出包，支持 CMake find_package、MSVC targets，以及 vcpkg / Conan / NuGet 接入。</span>
+          <span class="i18n-en">One command prepares dependencies, compiles Skia and builds the library plus examples. Includes doctor, test and pack, with CMake find_package, MSVC targets, and vcpkg / Conan / NuGet integration.</span>
         </p>
         <div class="code-card" aria-hidden="true">
 <pre><code><span class="tok-prompt">$</span> python3 build/build.py doctor
@@ -412,7 +412,8 @@
           <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.md" target="_blank" rel="noopener"><span class="i18n-cn">控件样式</span><span class="i18n-en">Controls</span></a>
           <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Box.md" target="_blank" rel="noopener"><span class="i18n-cn">容器布局</span><span class="i18n-en">Layouts</span></a>
           <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" target="_blank" rel="noopener"><span class="i18n-cn">示例程序</span><span class="i18n-en">Examples</span></a>
-          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" target="_blank" rel="noopener"><span class="i18n-cn">部署 SDK</span><span class="i18n-en">SDK Deployment</span></a>
+          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md" target="_blank" rel="noopener"><span class="i18n-cn">SDK 使用说明</span><span class="i18n-en">SDK Guide</span></a>
+          <a class="tag tag-link" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" target="_blank" rel="noopener"><span class="i18n-cn">包管理器接入</span><span class="i18n-en">Package Managers</span></a>
         </div>
       </article>
     </div>
@@ -779,7 +780,7 @@
             </tr>
             <tr>
               <td><span class="i18n-cn">依赖与体积</span><span class="i18n-en">Dependencies &amp; size</span></td>
-              <td><span class="i18n-cn">静态链接，无框架运行时；SDK 压缩包 16.4 MB</span><span class="i18n-en">Static linking, no framework runtime; 16.4 MB SDK archive</span></td>
+              <td><span class="i18n-cn">静态链接，无框架运行时；SDK 压缩包约 15.6 MB</span><span class="i18n-en">Static linking, no framework runtime; ~15.6 MB SDK archive</span></td>
               <td><span class="i18n-cn">需随包 Qt 库，通常数十 MB 起</span><span class="i18n-en">Ships Qt libraries, usually tens of MB</span></td>
               <td><span class="i18n-cn">头文件 + 图形后端，几乎不增体积</span><span class="i18n-en">Headers plus a graphics backend, tiny footprint</span></td>
               <td><span class="i18n-cn">每个应用内嵌 Chromium，100 MB 级</span><span class="i18n-en">Chromium bundled per app, 100 MB class</span></td>
@@ -928,8 +929,8 @@ cd nim_duilib</code></pre>
                 <pre><code>python3 build/build.py doctor</code></pre>
               </div>
               <p class="step-note">
-                <span class="i18n-cn">需要 CMake 3.24+、Ninja、Git 2.44+、Python 3.8+，以及 gcc 10+ 或 clang 12+（编译 Skia 需 gcc 11+ / clang 12+）。Linux 还需安装 X11、字体与 OpenGL/EGL 开发包，详见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.md" target="_blank" rel="noopener">Linux 系统依赖</a>。</span>
-                <span class="i18n-en">Requires CMake 3.24+, Ninja, Git 2.44+, Python 3.8+ and gcc 10+ or clang 12+ (Skia needs gcc 11+ / clang 12+). Linux also needs X11, font and OpenGL/EGL development packages — see <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.md" target="_blank" rel="noopener">Linux dependencies</a>.</span>
+                <span class="i18n-cn">需要 CMake 3.25+、Ninja、Git 2.44+、Python 3.8+，以及 gcc 10+ 或 clang 12+（编译 Skia 需 gcc 11+ / clang 12+）。Linux 还需安装 X11、字体与 OpenGL/EGL 等开发包，各发行版安装命令见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.md" target="_blank" rel="noopener">环境准备</a>。</span>
+                <span class="i18n-en">Requires CMake 3.25+, Ninja, Git 2.44+, Python 3.8+ and gcc 10+ or clang 12+ (Skia needs gcc 11+ / clang 12+). Linux also needs X11, font and OpenGL/EGL development packages — see <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.en.md" target="_blank" rel="noopener">Environment setup</a> for per-distro commands.</span>
               </p>
             </div>
           </div>
@@ -1008,8 +1009,24 @@ nim_duilib_copy_runtime(my_app RESOURCES)</code></pre>
 cmake --build build</code></pre>
               </div>
               <p class="step-note">
-                <span class="i18n-cn">最小工程可直接参考 <code>examples/basic</code>；完整接入、运行期文件与升级说明见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" target="_blank" rel="noopener">Deployment.md</a>。</span>
-                <span class="i18n-en">Start from <code>examples/basic</code>; see <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener">Deployment.md</a> for runtime files, upgrades and full instructions.</span>
+                <span class="i18n-cn">最小工程可直接参考 <code>examples/basic</code>；完整接入、运行期文件与升级说明见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md" target="_blank" rel="noopener">SDK 使用说明</a>。</span>
+                <span class="i18n-en">Start from <code>examples/basic</code>; see the <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.en.md" target="_blank" rel="noopener">SDK guide</a> for runtime files, upgrades and full instructions.</span>
+              </p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div class="step-body">
+              <h3><span class="i18n-cn">安装前缀与包管理器接入</span><span class="i18n-en">Install prefix &amp; package managers</span></h3>
+              <div class="code-block">
+                <button class="copy-btn" type="button" data-copy="cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDUILIB_INSTALL=ON&#10;cmake --build build&#10;cmake --install build --prefix /path/to/nim_duilib-sdk" aria-label="Copy command" title="Copy"><svg class="icon icon-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></button>
+                <pre><code>cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DDUILIB_INSTALL=ON
+cmake --build build
+cmake --install build --prefix /path/to/nim_duilib-sdk</code></pre>
+              </div>
+              <p class="step-note">
+                <span class="i18n-cn">生成可整体搬迁的安装前缀（<code>include/</code>、<code>lib/</code>、<code>bin/resources/</code> 与 <code>share/nim_duilib/</code>），供 <code>find_package</code> 直接消费；仅支持单配置生成器且不含 CEF。工程已使用包管理器时，可按 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" target="_blank" rel="noopener">通过 vcpkg / Conan / NuGet 使用</a> 接入（配方在仓库内，尚未发布到公共仓库）。</span>
+                <span class="i18n-en">Produces a relocatable install prefix (<code>include/</code>, <code>lib/</code>, <code>bin/resources/</code> and <code>share/nim_duilib/</code>) consumed directly by <code>find_package</code>; single-config generators only, CEF excluded. If your project already uses a package manager, see <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.en.md" target="_blank" rel="noopener">Using via vcpkg / Conan / NuGet</a> (recipes live in the repo and are not published to public registries).</span>
               </p>
             </div>
           </div>
@@ -1174,6 +1191,12 @@ cmake --build build</code></pre>
         <span class="doc-desc"><span class="i18n-cn">跨平台 CMake 构建与入门工程</span><span class="i18n-en">Cross-platform CMake build and starter project</span></span>
         <span class="doc-arrow" aria-hidden="true">→</span>
       </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">第一个应用</span><span class="i18n-en">First Application</span></span>
+        <span class="doc-desc"><span class="i18n-cn">从空窗口到输入框、事件、多语言与分发</span><span class="i18n-en">From an empty window to inputs, events, i18n and packaging</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
       <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.en.md" target="_blank" rel="noopener">
         <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></span>
         <span class="doc-title"><span class="i18n-cn">示例程序（23 个）</span><span class="i18n-en">Examples (23)</span></span>
@@ -1204,16 +1227,34 @@ cmake --build build</code></pre>
         <span class="doc-desc"><span class="i18n-cn">C++ 回调与 XML 中直接响应控件事件</span><span class="i18n-en">C++ callbacks and XML event handlers</span></span>
         <span class="doc-arrow" aria-hidden="true">→</span>
       </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/MultiLang.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/MultiLang.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/MultiLang.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3z"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">多语言</span><span class="i18n-en">Multi-language</span></span>
+        <span class="doc-desc"><span class="i18n-cn">界面文本资源与运行时语言切换</span><span class="i18n-en">Text resources and runtime language switching</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
       <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.en.md" target="_blank" rel="noopener">
         <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="10.5" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/><circle cx="17.5" cy="11" r="1"/></svg></span>
         <span class="doc-title"><span class="i18n-cn">主题与配色</span><span class="i18n-en">Theme &amp; Colors</span></span>
         <span class="doc-desc"><span class="i18n-cn">浅色/深色主题、强调色与主题生成</span><span class="i18n-en">Light/dark themes, accent colors, generation</span></span>
         <span class="doc-arrow" aria-hidden="true">→</span>
       </a>
-      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener">
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.en.md" target="_blank" rel="noopener">
         <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.3 7.3 12 12l8.7-4.7M12 22V12"/></svg></span>
-        <span class="doc-title"><span class="i18n-cn">SDK 接入与部署</span><span class="i18n-en">SDK &amp; Deployment</span></span>
+        <span class="doc-title"><span class="i18n-cn">SDK 使用说明</span><span class="i18n-en">SDK Guide</span></span>
         <span class="doc-desc"><span class="i18n-cn">安装、升级、运行期文件与常见问题</span><span class="i18n-en">Install, upgrade, runtime files and FAQ</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">包管理器接入</span><span class="i18n-en">Package Managers</span></span>
+        <span class="doc-desc"><span class="i18n-cn">vcpkg、Conan、NuGet 与 FetchContent / CPM</span><span class="i18n-en">vcpkg, Conan, NuGet and FetchContent / CPM</span></span>
+        <span class="doc-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.en.md" target="_blank" rel="noopener">
+        <span class="doc-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M12 6.5v6M9.5 10 12 12.5l2.5-2.5"/></svg></span>
+        <span class="doc-title"><span class="i18n-cn">环境准备</span><span class="i18n-en">Environment Setup</span></span>
+        <span class="doc-desc"><span class="i18n-cn">各平台工具链、系统开发包与 doctor 自检</span><span class="i18n-en">Toolchains, system packages and doctor checks</span></span>
         <span class="doc-arrow" aria-hidden="true">→</span>
       </a>
       <a class="doc-card" href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlTools.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlTools.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/XmlTools.en.md" target="_blank" rel="noopener">
@@ -1315,8 +1356,8 @@ cmake --build build</code></pre>
           <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p class="i18n-cn">Linux 需要安装 fontconfig、中文字体以及 X11、OpenGL/EGL 等开发包；缺少时通常表现为 CMake 阶段报 <code>Could not find X11</code> / <code>Freetype</code>，或运行后文字不显示。按发行版整理的安装命令见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.md" target="_blank" rel="noopener">Linux 系统依赖</a>。</p>
-          <p class="i18n-en">Linux needs fontconfig, CJK fonts and X11/OpenGL/EGL development packages. Missing packages usually show up as <code>Could not find X11</code> / <code>Freetype</code> during CMake configure, or as blank text at runtime. See <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/linux-dependencies.en.md" target="_blank" rel="noopener">Linux dependencies</a> for per-distro commands.</p>
+          <p class="i18n-cn">Linux 需要安装 fontconfig、中文字体以及 X11、OpenGL/EGL 等开发包；缺少时通常表现为 CMake 阶段报 <code>Could not find X11</code> / <code>Freetype</code>，或运行后文字不显示。按发行版整理的安装命令见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.md" target="_blank" rel="noopener">环境准备</a>。</p>
+          <p class="i18n-en">Linux needs fontconfig, CJK fonts and X11/OpenGL/EGL development packages. Missing packages usually show up as <code>Could not find X11</code> / <code>Freetype</code> during CMake configure, or as blank text at runtime. See <a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.en.md" target="_blank" rel="noopener">Environment setup</a> for per-distro commands.</p>
         </div>
       </details>
 
@@ -1327,8 +1368,8 @@ cmake --build build</code></pre>
           <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p class="i18n-cn">最小工程可参考 <code>examples/basic</code>：一个窗口 XML 加少量 C++ 入口代码。正式项目建议生成 SDK 包后按 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" target="_blank" rel="noopener">Deployment.md</a> 接入 CMake 或 MSVC 工程。仓库不包含可视化设计器，界面以 XML + C++ 编写；可以用 <code>XmlPreview</code> 示例边改边看，或用内置 AI 技能从自然语言生成界面代码。</p>
-          <p class="i18n-en">Start from <code>examples/basic</code>: one window XML plus a small C++ entry point. For a real project, pack the SDK and follow <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener">Deployment.md</a> to wire it into CMake or MSVC. There is no visual designer — UIs are written in XML + C++; use the <code>XmlPreview</code> example for live preview, or the built-in AI skills to generate UI code from natural language.</p>
+          <p class="i18n-cn">最小工程可参考 <code>examples/basic</code>，完整步骤见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.md" target="_blank" rel="noopener">第一个应用</a>；正式项目建议生成 SDK 包后按 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md" target="_blank" rel="noopener">SDK 使用说明</a> 接入 CMake 或 MSVC 工程，也可通过 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" target="_blank" rel="noopener">vcpkg / Conan / NuGet</a> 接入。仓库不包含可视化设计器，界面以 XML + C++ 编写；可以用 <code>XmlPreview</code> 示例边改边看，或用内置 AI 技能从自然语言生成界面代码。</p>
+          <p class="i18n-en">Start from <code>examples/basic</code>, or follow <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.en.md" target="_blank" rel="noopener">First Application</a> step by step. For a real project, pack the SDK and follow the <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.en.md" target="_blank" rel="noopener">SDK guide</a> to wire it into CMake or MSVC, or integrate via <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.en.md" target="_blank" rel="noopener">vcpkg / Conan / NuGet</a>. There is no visual designer — UIs are written in XML + C++; use the <code>XmlPreview</code> example for live preview, or the built-in AI skills to generate UI code from natural language.</p>
         </div>
       </details>
       <details class="faq-item">
@@ -1386,8 +1427,8 @@ cmake --build build</code></pre>
           <svg class="faq-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
         </summary>
         <div class="faq-body">
-          <p class="i18n-cn">目前没有官方包管理器条目，推荐直接用 <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Releases</a> 里的 Windows SDK 包（含头文件、库与 CMake/MSVC 接入文件），或按构建参考手册从源码构建。若你自行封装了 vcpkg / Conan / AUR 包，欢迎提交到 Discussions 分享。</p>
-          <p class="i18n-en">There are no official package-manager entries yet. Use the Windows SDK archive from <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Releases</a> (headers, libraries and CMake/MSVC integration files), or build from source with the build reference. If you package it for vcpkg / Conan / AUR, feel free to share it in Discussions.</p>
+          <p class="i18n-cn">仓库内已提供 <strong>vcpkg</strong>（overlay port，<code>packaging/vcpkg/</code>）、<strong>Conan 2</strong>（<code>packaging/conan/</code>）与 <strong>NuGet</strong>（<code>packaging/nuget/</code>，Windows / MSVC）配方，以及 FetchContent / CPM 源码接入方式，步骤见 <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" target="_blank" rel="noopener">通过 vcpkg / Conan 使用 nim_duilib</a>；但尚未发布到 vcpkg 官方 registry、ConanCenter 或 nuget.org，AUR 也暂无。不想用包管理器时，直接下载 <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Releases</a> 里的 SDK 包（含头文件、库与 CMake/MSVC 接入文件）即可。注意包内不含 CEF，且消费端运行库需与库一致（默认 <code>/MT</code>）。</p>
+          <p class="i18n-en">The repository ships recipes for <strong>vcpkg</strong> (overlay port, <code>packaging/vcpkg/</code>), <strong>Conan 2</strong> (<code>packaging/conan/</code>) and <strong>NuGet</strong> (<code>packaging/nuget/</code>, Windows / MSVC), plus FetchContent / CPM integration — see <a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.en.md" target="_blank" rel="noopener">Using via vcpkg / Conan</a>. They are not published to the official vcpkg registry, ConanCenter or nuget.org yet, and there is no AUR package. Without a package manager, grab the SDK archive from <a href="https://github.com/rhett-lee/nim_duilib/releases" target="_blank" rel="noopener">Releases</a> (headers, libraries and CMake/MSVC integration files). Note that packages do not include CEF, and the consumer runtime library must match the library (<code>/MT</code> by default).</p>
         </div>
       </details>
     </div>
@@ -1428,9 +1469,12 @@ cmake --build build</code></pre>
         <h4><span class="i18n-cn">文档</span><span class="i18n-en">Docs</span></h4>
         <ul>
           <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Getting-Started.en.md" target="_blank" rel="noopener"><span class="i18n-cn">快速上手</span><span class="i18n-en">Getting Started</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/FirstApp.en.md" target="_blank" rel="noopener"><span class="i18n-cn">第一个应用</span><span class="i18n-en">First Application</span></a></li>
           <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Examples.en.md" target="_blank" rel="noopener"><span class="i18n-cn">示例程序</span><span class="i18n-en">Examples</span></a></li>
           <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Summary.en.md" target="_blank" rel="noopener"><span class="i18n-cn">文档索引</span><span class="i18n-en">Doc Index</span></a></li>
-          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Deployment.en.md" target="_blank" rel="noopener"><span class="i18n-cn">SDK 部署</span><span class="i18n-en">SDK Deployment</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.en.md" target="_blank" rel="noopener"><span class="i18n-cn">SDK 使用说明</span><span class="i18n-en">SDK Guide</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.en.md" target="_blank" rel="noopener"><span class="i18n-cn">包管理器接入</span><span class="i18n-en">Package Managers</span></a></li>
+          <li><a href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.md" data-cn-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.md" data-en-href="https://github.com/rhett-lee/nim_duilib/blob/main/build/docs/environment.en.md" target="_blank" rel="noopener"><span class="i18n-cn">环境准备</span><span class="i18n-en">Environment Setup</span></a></li>
         </ul>
       </div>
 
