@@ -1449,6 +1449,33 @@ html[data-theme="light"] .orb { opacity: 0.36; }
 /* ==========================================================================
    13. Docs
    ========================================================================== */
+.doc-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.doc-group-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 12px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.doc-group-title::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  flex-shrink: 0;
+}
+
 .doc-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
