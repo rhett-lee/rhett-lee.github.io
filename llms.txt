@@ -21,6 +21,7 @@
 - SDK 使用说明 / SDK guide: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Release-Deployment.md
 - 包管理器接入 / Package managers: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Package-Manager-Usage.md
 - 控件文档 / Controls: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Control.md
+- 全局样式 / Global styles: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Global.md
 - 主题与多语言 / Theming & i18n: https://github.com/rhett-lee/nim_duilib/blob/main/docs/Theme.md
 - 多语言 / Multi-language: https://github.com/rhett-lee/nim_duilib/blob/main/docs/MultiLang.md
 - CEF 集成 / CEF: https://github.com/rhett-lee/nim_duilib/blob/main/docs/CEF.md
